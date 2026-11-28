@@ -1,0 +1,10 @@
+Design: butterfly_e2_hy3281
+Clock period: 10 ns
+Setup WNS: +7.5416 ns
+Hold WNS: +0.0116 ns
+Innovus DRC: 0
+Calibre IP DRC: 0
+Calibre BOX LVS: CORRECT (67 ports, 1810 nets, 5820 instances matched)
+Calibre device-level LVS: NOT COMPARED (Nothing in layout)
+Innovus connectivity findings: 275
+Post-route VCS functional regression: PASS

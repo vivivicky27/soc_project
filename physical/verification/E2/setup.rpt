@@ -1,0 +1,437 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type max
+	-input_pins
+	-nets
+	-slack_lesser_than 1000.0000
+	-max_paths 10
+	-sort_by slack
+Design : butterfly_e2_hy3281
+Version: Y-2026.03
+Date   : Sat Nov 28 17:27:05 2026
+****************************************
+
+
+  Startpoint: in_valid (input port clocked by clk)
+  Endpoint: s0_b_reg_11_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  in_valid (in)                                         0.0000 &   2.0000 r
+  in_valid (net)                               20
+  U223/I (CKND1BWP16P90)                                0.0053 &   2.0053 r
+  U223/ZN (CKND1BWP16P90)                               0.1146 &   2.1199 f
+  n213 (net)                                   37
+  U154/I (CKND1BWP16P90)                                0.0011 &   2.1210 f
+  U154/ZN (CKND1BWP16P90)                               0.0999 &   2.2209 r
+  n212 (net)                                   18
+  U522/B2 (AO22D1BWP20P90)                              0.0045 &   2.2254 r
+  U522/Z (AO22D1BWP20P90)                               0.0411 &   2.2665 r
+  n168 (net)                                    1
+  U521/I (DEL075D1BWP20P90)                             0.0000 &   2.2665 r
+  U521/Z (DEL075D1BWP20P90)                             0.1005 &   2.3670 r
+  n398 (net)                                    1
+  s0_b_reg_11_/D (DFCNQD2BWP16P90)                      0.0000 &   2.3670 r
+  data arrival time                                                2.3670
+
+  clock clk (rise edge)                                10.0000    10.0000
+  clock network delay (propagated)                      0.0235    10.0235
+  s0_b_reg_11_/CP (DFCNQD2BWP16P90)                               10.0235 r
+  clock reconvergence pessimism                         0.0000    10.0235
+  clock uncertainty                                    -0.1000     9.9235
+  library setup time                                   -0.0148     9.9087
+  data required time                                               9.9087
+  ------------------------------------------------------------------------------
+  data required time                                               9.9087
+  data arrival time                                               -2.3670
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      7.5416
+
+
+  Startpoint: in_valid (input port clocked by clk)
+  Endpoint: s0_a_reg_3_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  in_valid (in)                                         0.0000 &   2.0000 r
+  in_valid (net)                               20
+  U223/I (CKND1BWP16P90)                                0.0053 &   2.0053 r
+  U223/ZN (CKND1BWP16P90)                               0.1146 &   2.1199 f
+  n213 (net)                                   37
+  U154/I (CKND1BWP16P90)                                0.0011 &   2.1210 f
+  U154/ZN (CKND1BWP16P90)                               0.0999 &   2.2209 r
+  n212 (net)                                   18
+  U530/B2 (AO22D1BWP20P90)                              0.0023 &   2.2232 r
+  U530/Z (AO22D1BWP20P90)                               0.0408 &   2.2639 r
+  n172 (net)                                    1
+  U529/I (DEL075D1BWP20P90)                             0.0000 &   2.2640 r
+  U529/Z (DEL075D1BWP20P90)                             0.1007 &   2.3647 r
+  n402 (net)                                    1
+  s0_a_reg_3_/D (DFCNQD2BWP16P90)                       0.0000 &   2.3647 r
+  data arrival time                                                2.3647
+
+  clock clk (rise edge)                                10.0000    10.0000
+  clock network delay (propagated)                      0.0241    10.0241
+  s0_a_reg_3_/CP (DFCNQD2BWP16P90)                                10.0241 r
+  clock reconvergence pessimism                         0.0000    10.0241
+  clock uncertainty                                    -0.1000     9.9241
+  library setup time                                   -0.0147     9.9094
+  data required time                                               9.9094
+  ------------------------------------------------------------------------------
+  data required time                                               9.9094
+  data arrival time                                               -2.3647
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      7.5447
+
+
+  Startpoint: in_valid (input port clocked by clk)
+  Endpoint: s0_a_reg_1_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  in_valid (in)                                         0.0000 &   2.0000 r
+  in_valid (net)                               20
+  U223/I (CKND1BWP16P90)                                0.0053 &   2.0053 r
+  U223/ZN (CKND1BWP16P90)                               0.1146 &   2.1199 f
+  n213 (net)                                   37
+  U154/I (CKND1BWP16P90)                                0.0011 &   2.1210 f
+  U154/ZN (CKND1BWP16P90)                               0.0999 &   2.2209 r
+  n212 (net)                                   18
+  U526/B2 (AO22D1BWP20P90)                              0.0023 &   2.2232 r
+  U526/Z (AO22D1BWP20P90)                               0.0405 &   2.2637 r
+  n170 (net)                                    1
+  U525/I (DEL075D1BWP20P90)                             0.0000 &   2.2637 r
+  U525/Z (DEL075D1BWP20P90)                             0.1009 &   2.3645 r
+  n400 (net)                                    1
+  s0_a_reg_1_/D (DFCNQD2BWP16P90)                       0.0000 &   2.3646 r
+  data arrival time                                                2.3646
+
+  clock clk (rise edge)                                10.0000    10.0000
+  clock network delay (propagated)                      0.0241    10.0241
+  s0_a_reg_1_/CP (DFCNQD2BWP16P90)                                10.0241 r
+  clock reconvergence pessimism                         0.0000    10.0241
+  clock uncertainty                                    -0.1000     9.9241
+  library setup time                                   -0.0147     9.9094
+  data required time                                               9.9094
+  ------------------------------------------------------------------------------
+  data required time                                               9.9094
+  data arrival time                                               -2.3646
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      7.5448
+
+
+  Startpoint: in_valid (input port clocked by clk)
+  Endpoint: s0_a_reg_9_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  in_valid (in)                                         0.0000 &   2.0000 r
+  in_valid (net)                               20
+  U223/I (CKND1BWP16P90)                                0.0053 &   2.0053 r
+  U223/ZN (CKND1BWP16P90)                               0.1146 &   2.1199 f
+  n213 (net)                                   37
+  U154/I (CKND1BWP16P90)                                0.0011 &   2.1210 f
+  U154/ZN (CKND1BWP16P90)                               0.0999 &   2.2209 r
+  n212 (net)                                   18
+  U542/B2 (AO22D1BWP20P90)                              0.0015 &   2.2224 r
+  U542/Z (AO22D1BWP20P90)                               0.0409 &   2.2633 r
+  n178 (net)                                    1
+  U541/I (DEL075D1BWP20P90)                             0.0000 &   2.2633 r
+  U541/Z (DEL075D1BWP20P90)                             0.1006 &   2.3639 r
+  n408 (net)                                    1
+  s0_a_reg_9_/D (DFCNQD2BWP16P90)                       0.0000 &   2.3639 r
+  data arrival time                                                2.3639
+
+  clock clk (rise edge)                                10.0000    10.0000
+  clock network delay (propagated)                      0.0240    10.0240
+  s0_a_reg_9_/CP (DFCNQD2BWP16P90)                                10.0240 r
+  clock reconvergence pessimism                         0.0000    10.0240
+  clock uncertainty                                    -0.1000     9.9240
+  library setup time                                   -0.0147     9.9093
+  data required time                                               9.9093
+  ------------------------------------------------------------------------------
+  data required time                                               9.9093
+  data arrival time                                               -2.3639
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      7.5454
+
+
+  Startpoint: in_valid (input port clocked by clk)
+  Endpoint: s0_a_reg_2_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  in_valid (in)                                         0.0000 &   2.0000 r
+  in_valid (net)                               20
+  U223/I (CKND1BWP16P90)                                0.0053 &   2.0053 r
+  U223/ZN (CKND1BWP16P90)                               0.1146 &   2.1199 f
+  n213 (net)                                   37
+  U154/I (CKND1BWP16P90)                                0.0011 &   2.1210 f
+  U154/ZN (CKND1BWP16P90)                               0.0999 &   2.2209 r
+  n212 (net)                                   18
+  U528/B2 (AO22D1BWP20P90)                              0.0023 &   2.2231 r
+  U528/Z (AO22D1BWP20P90)                               0.0405 &   2.2636 r
+  n171 (net)                                    1
+  U527/I (DEL075D1BWP20P90)                             0.0000 &   2.2636 r
+  U527/Z (DEL075D1BWP20P90)                             0.1006 &   2.3643 r
+  n401 (net)                                    1
+  s0_a_reg_2_/D (DFCNQD2BWP16P90)                       0.0000 &   2.3643 r
+  data arrival time                                                2.3643
+
+  clock clk (rise edge)                                10.0000    10.0000
+  clock network delay (propagated)                      0.0243    10.0243
+  s0_a_reg_2_/CP (DFCNQD2BWP16P90)                                10.0243 r
+  clock reconvergence pessimism                         0.0000    10.0243
+  clock uncertainty                                    -0.1000     9.9243
+  library setup time                                   -0.0147     9.9096
+  data required time                                               9.9096
+  ------------------------------------------------------------------------------
+  data required time                                               9.9096
+  data arrival time                                               -2.3643
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      7.5454
+
+
+  Startpoint: in_valid (input port clocked by clk)
+  Endpoint: s0_a_reg_4_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  in_valid (in)                                         0.0000 &   2.0000 r
+  in_valid (net)                               20
+  U223/I (CKND1BWP16P90)                                0.0053 &   2.0053 r
+  U223/ZN (CKND1BWP16P90)                               0.1146 &   2.1199 f
+  n213 (net)                                   37
+  U154/I (CKND1BWP16P90)                                0.0011 &   2.1210 f
+  U154/ZN (CKND1BWP16P90)                               0.0999 &   2.2209 r
+  n212 (net)                                   18
+  U532/B2 (AO22D1BWP20P90)                              0.0017 &   2.2226 r
+  U532/Z (AO22D1BWP20P90)                               0.0402 &   2.2628 r
+  n173 (net)                                    1
+  U531/I (DEL075D1BWP20P90)                             0.0000 &   2.2628 r
+  U531/Z (DEL075D1BWP20P90)                             0.1010 &   2.3638 r
+  n403 (net)                                    1
+  s0_a_reg_4_/D (DFCNQD2BWP16P90)                       0.0000 &   2.3638 r
+  data arrival time                                                2.3638
+
+  clock clk (rise edge)                                10.0000    10.0000
+  clock network delay (propagated)                      0.0241    10.0241
+  s0_a_reg_4_/CP (DFCNQD2BWP16P90)                                10.0241 r
+  clock reconvergence pessimism                         0.0000    10.0241
+  clock uncertainty                                    -0.1000     9.9241
+  library setup time                                   -0.0148     9.9094
+  data required time                                               9.9094
+  ------------------------------------------------------------------------------
+  data required time                                               9.9094
+  data arrival time                                               -2.3638
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      7.5455
+
+
+  Startpoint: in_valid (input port clocked by clk)
+  Endpoint: s0_a_reg_8_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  in_valid (in)                                         0.0000 &   2.0000 r
+  in_valid (net)                               20
+  U223/I (CKND1BWP16P90)                                0.0053 &   2.0053 r
+  U223/ZN (CKND1BWP16P90)                               0.1146 &   2.1199 f
+  n213 (net)                                   37
+  U154/I (CKND1BWP16P90)                                0.0011 &   2.1210 f
+  U154/ZN (CKND1BWP16P90)                               0.0999 &   2.2209 r
+  n212 (net)                                   18
+  U540/B2 (AO22D1BWP20P90)                              0.0011 &   2.2220 r
+  U540/Z (AO22D1BWP20P90)                               0.0406 &   2.2626 r
+  n177 (net)                                    1
+  U539/I (DEL075D1BWP20P90)                             0.0000 &   2.2626 r
+  U539/Z (DEL075D1BWP20P90)                             0.1010 &   2.3636 r
+  n407 (net)                                    1
+  s0_a_reg_8_/D (DFCNQD2BWP16P90)                       0.0000 &   2.3636 r
+  data arrival time                                                2.3636
+
+  clock clk (rise edge)                                10.0000    10.0000
+  clock network delay (propagated)                      0.0240    10.0240
+  s0_a_reg_8_/CP (DFCNQD2BWP16P90)                                10.0240 r
+  clock reconvergence pessimism                         0.0000    10.0240
+  clock uncertainty                                    -0.1000     9.9240
+  library setup time                                   -0.0147     9.9092
+  data required time                                               9.9092
+  ------------------------------------------------------------------------------
+  data required time                                               9.9092
+  data arrival time                                               -2.3636
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      7.5456
+
+
+  Startpoint: in_valid (input port clocked by clk)
+  Endpoint: s0_zeta_reg_2_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  in_valid (in)                                         0.0000 &   2.0000 r
+  in_valid (net)                               20
+  U223/I (CKND1BWP16P90)                                0.0053 &   2.0053 r
+  U223/ZN (CKND1BWP16P90)                               0.1146 &   2.1199 f
+  n213 (net)                                   37
+  U154/I (CKND1BWP16P90)                                0.0011 &   2.1210 f
+  U154/ZN (CKND1BWP16P90)                               0.0999 &   2.2209 r
+  n212 (net)                                   18
+  U480/A2 (AO22D1BWP20P90)                              0.0054 &   2.2262 r
+  U480/Z (AO22D1BWP20P90)                               0.0347 &   2.2609 r
+  n147 (net)                                    1
+  U479/I (DEL075D1BWP20P90)                             0.0000 &   2.2610 r
+  U479/Z (DEL075D1BWP20P90)                             0.1009 &   2.3619 r
+  n377 (net)                                    1
+  s0_zeta_reg_2_/D (DFCNQD2BWP16P90)                    0.0000 &   2.3619 r
+  data arrival time                                                2.3619
+
+  clock clk (rise edge)                                10.0000    10.0000
+  clock network delay (propagated)                      0.0227    10.0227
+  s0_zeta_reg_2_/CP (DFCNQD2BWP16P90)                             10.0227 r
+  clock reconvergence pessimism                         0.0000    10.0227
+  clock uncertainty                                    -0.1000     9.9227
+  library setup time                                   -0.0149     9.9078
+  data required time                                               9.9078
+  ------------------------------------------------------------------------------
+  data required time                                               9.9078
+  data arrival time                                               -2.3619
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      7.5458
+
+
+  Startpoint: in_valid (input port clocked by clk)
+  Endpoint: s0_a_reg_5_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  in_valid (in)                                         0.0000 &   2.0000 r
+  in_valid (net)                               20
+  U223/I (CKND1BWP16P90)                                0.0053 &   2.0053 r
+  U223/ZN (CKND1BWP16P90)                               0.1146 &   2.1199 f
+  n213 (net)                                   37
+  U154/I (CKND1BWP16P90)                                0.0011 &   2.1210 f
+  U154/ZN (CKND1BWP16P90)                               0.0999 &   2.2209 r
+  n212 (net)                                   18
+  U534/B2 (AO22D1BWP20P90)                              0.0012 &   2.2220 r
+  U534/Z (AO22D1BWP20P90)                               0.0402 &   2.2622 r
+  n174 (net)                                    1
+  U533/I (DEL075D1BWP20P90)                             0.0000 &   2.2622 r
+  U533/Z (DEL075D1BWP20P90)                             0.1012 &   2.3634 r
+  n404 (net)                                    1
+  s0_a_reg_5_/D (DFCNQD2BWP16P90)                       0.0000 &   2.3634 r
+  data arrival time                                                2.3634
+
+  clock clk (rise edge)                                10.0000    10.0000
+  clock network delay (propagated)                      0.0240    10.0240
+  s0_a_reg_5_/CP (DFCNQD2BWP16P90)                                10.0240 r
+  clock reconvergence pessimism                         0.0000    10.0240
+  clock uncertainty                                    -0.1000     9.9240
+  library setup time                                   -0.0148     9.9093
+  data required time                                               9.9093
+  ------------------------------------------------------------------------------
+  data required time                                               9.9093
+  data arrival time                                               -2.3634
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      7.5458
+
+
+  Startpoint: in_valid (input port clocked by clk)
+  Endpoint: s0_a_reg_0_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  in_valid (in)                                         0.0000 &   2.0000 r
+  in_valid (net)                               20
+  U223/I (CKND1BWP16P90)                                0.0053 &   2.0053 r
+  U223/ZN (CKND1BWP16P90)                               0.1146 &   2.1199 f
+  n213 (net)                                   37
+  U154/I (CKND1BWP16P90)                                0.0011 &   2.1210 f
+  U154/ZN (CKND1BWP16P90)                               0.0999 &   2.2209 r
+  n212 (net)                                   18
+  U524/B2 (AO22D1BWP20P90)                              0.0019 &   2.2228 r
+  U524/Z (AO22D1BWP20P90)                               0.0402 &   2.2630 r
+  n169 (net)                                    1
+  U523/I (DEL075D1BWP20P90)                             0.0000 &   2.2631 r
+  U523/Z (DEL075D1BWP20P90)                             0.1004 &   2.3635 r
+  n399 (net)                                    1
+  s0_a_reg_0_/D (DFCNQD2BWP16P90)                       0.0000 &   2.3635 r
+  data arrival time                                                2.3635
+
+  clock clk (rise edge)                                10.0000    10.0000
+  clock network delay (propagated)                      0.0241    10.0241
+  s0_a_reg_0_/CP (DFCNQD2BWP16P90)                                10.0241 r
+  clock reconvergence pessimism                         0.0000    10.0241
+  clock uncertainty                                    -0.1000     9.9241
+  library setup time                                   -0.0147     9.9094
+  data required time                                               9.9094
+  ------------------------------------------------------------------------------
+  data required time                                               9.9094
+  data arrival time                                               -2.3635
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      7.5460
+
+Warning: report_timing has satisfied the max_paths criteria. There are 139 further endpoints which have paths of interest with slack less than 1000.0000 that were not considered when generating this report. (UITE-502)
+
+1

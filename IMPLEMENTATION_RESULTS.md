@@ -1,5 +1,10 @@
 # ECE 9433 NTT Butterfly Implementation Results
 
+The [final physical verification package](physical/verification/) records the
+latest ECS03 results for Messenger and E0–E2. All four passed module-level
+Calibre DRC, BOX LVS and post-route setup and hold at 100 MHz. The measurements
+below record the earlier implementation runs.
+
 ## Scope
 
 E0 computes the transform in one combinational path with registered outputs.

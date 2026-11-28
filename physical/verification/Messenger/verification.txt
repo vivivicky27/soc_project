@@ -1,0 +1,10 @@
+Design: ntt_butterfly
+Clock period: 10 ns
+Setup WNS: +3.1161 ns
+Hold WNS: +0.0174 ns
+Innovus DRC: 0
+Calibre IP DRC: 0
+Calibre BOX LVS: CORRECT (66 ports, 1203 nets, 4216 instances matched)
+Calibre device-level LVS: NOT COMPARED (Nothing in layout)
+Innovus connectivity findings: 220
+Post-route VCS functional regression: PASS
