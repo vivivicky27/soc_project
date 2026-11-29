@@ -1,0 +1,7 @@
+Lab 6 chip-scope fill
+/home/hy3281/soc_project_hy3281_check_01a1f4/build/project_lab6_grid/Messenger/ntt_butterfly_filled.gds.gz
+SHA-256 538af280212f29a8bcf42d7ec02c13fea61d328af2d9d2a3a169a1db27859e5b
+
+Macro-scope fill without chip marker
+/home/hy3281/soc_project_hy3281_check_01a1f4/build/project_lab6_grid/Messenger/macro_scope/ntt_butterfly_macro_filled.gds.gz
+SHA-256 25490392b7fcb977e5821588749f413857e74a6513a96b430b8ace4e7dd5261c

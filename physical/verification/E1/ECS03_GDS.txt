@@ -1,0 +1,7 @@
+Lab 6 chip-scope fill
+/home/hy3281/soc_project_hy3281_check_01a1f4/build/project_lab6_grid/E1/butterfly_e1_hy3281_filled.gds.gz
+SHA-256 1d275b28f31313d7d40150b024721bb2d3a5354fb3193614d9514aa53c0cd98f
+
+Macro-scope fill without chip marker
+/home/hy3281/soc_project_hy3281_check_01a1f4/build/project_lab6_grid/E1/macro_scope/butterfly_e1_hy3281_macro_filled.gds.gz
+SHA-256 7204f711903821244ca5b5aa6747068b2d32345aa743399a0b82fa0a7e8740d5

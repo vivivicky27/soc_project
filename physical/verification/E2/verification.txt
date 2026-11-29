@@ -2,9 +2,38 @@ Design: butterfly_e2_hy3281
 Clock period: 10 ns
 Setup WNS: +7.5416 ns
 Hold WNS: +0.0116 ns
-Innovus DRC: 0
-Calibre IP DRC: 0
-Calibre BOX LVS: CORRECT (67 ports, 1810 nets, 5820 instances matched)
-Calibre device-level LVS: NOT COMPARED (Nothing in layout)
-Innovus connectivity findings: 275
-Post-route VCS functional regression: PASS
+
+Course DRC
+RULECHECK AP.DN.1.T ......................... TOTAL Result Count = 1 (1)
+TOTAL DRC RuleChecks Executed:   2299
+TOTAL DRC Results Generated:     1 (1)
+
+Module DRC
+TOTAL DRC RuleChecks Executed:   2155
+TOTAL DRC Results Generated:     0 (0)
+
+Course BOX LVS
+  CORRECT        butterfly_e2_hy3281           butterfly_e2_hy3281
+   Ports:              67         67            0            0
+   Nets:             1810       1810            0            0
+   Total Inst:       1382       1382            0            0
+
+BOX LVS with physical cells
+  CORRECT        butterfly_e2_hy3281           butterfly_e2_hy3281
+   Ports:              67         67            0            0
+   Nets:             1810       1810            0            0
+   Total Inst:       5820       5820            0            0
+
+Course ERC
+TOTAL ERC RuleChecks Executed:               10
+TOTAL ERC RuleCheck Results Generated:       0 (0)
+
+ERC with physical cells
+TOTAL ERC RuleChecks Executed:               10
+TOTAL ERC RuleCheck Results Generated:       0 (0)
+
+VDD/VSS routed layers and top ports
+    Found no problems or warnings.
+
+VDD/VSS with well layers
+    275 total info(s) created.
