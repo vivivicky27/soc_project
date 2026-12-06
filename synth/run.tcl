@@ -12,17 +12,28 @@ if {![file readable $lib_file]} {
 file mkdir work reports netlist alib
 set_app_var alib_library_analysis_path [file normalize alib]
 set_app_var target_library [list $lib_file]
-set_app_var link_library [concat * $target_library]
 define_design_lib WORK -path ./work
 
 set top ntt_butterfly
 if {[info exists env(BUTTERFLY_TOP)]} {
     set top $env(BUTTERFLY_TOP)
 }
-if {![analyze -format sverilog $project_dir/rtl/${top}.sv]} {exit 1}
+set sources [list $project_dir/rtl/${top}.sv]
+set macro_libs {}
+if {$top eq "butterfly_sram_top"} {
+    lappend sources $project_dir/rtl/butterfly_e2_hy3281.sv $project_dir/rtl/ciphertext_store.sv
+    lappend macro_libs /ip/tsmc/tsmc16adfp/sram/NLDM/N16ADFP_SRAM_tt0p8v0p8v25c_100a.db
+}
+set_app_var link_library [concat * $target_library $macro_libs]
+if {![analyze -format sverilog $sources]} {exit 1}
 if {[elaborate $top] == ""} {exit 1}
 current_design $top
 if {![link]} {exit 1}
+if {[llength $macro_libs]} {
+    set sram [get_cells -hierarchical -filter {ref_name == TS1N16ADFPCLLLVTA512X45M4SWSHOD}]
+    if {[sizeof_collection $sram] != 1} {error "Expected one linked SRAM macro"}
+    set_dont_touch $sram
+}
 redirect reports/units.rpt {report_units}
 redirect reports/library.rpt {report_lib [get_object_name [get_libs *]]}
 source $script_dir/constraints.sdc

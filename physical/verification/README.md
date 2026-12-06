@@ -1,6 +1,9 @@
 # Butterfly post-route verification
 
 Final ECS03 implementation results at 100 MHz with the course TSMC 16 nm kit.
+The E2 layout and reports below cover the forward-only RTL from commit
+`8c14159`. See the [implementation results](../../IMPLEMENTATION_RESULTS.md#e2-bidirectional-extension)
+for the forward/inverse extension.
 
 | Design | Setup WNS (ns) | Hold WNS (ns) | Module DRC | Course chip DRC | BOX LVS (both runs) | PG routing and ports | PG with well layers |
 |---|---:|---:|---:|---:|---|---:|---:|

@@ -5,6 +5,81 @@ latest ECS03 results for Messenger and E0–E2. All four passed module-level
 Calibre DRC, BOX LVS and post-route setup and hold at 100 MHz. The measurements
 below record the earlier implementation runs.
 
+## E2 with SRAM ciphertext storage
+
+ECS03 VCS co-simulation used the course TSMC `512 × 45` SRAM model. Both
+the RTL and synthesized-netlist runs stored four ciphertext records before
+reading them back and recovered all four original messages. The message sizes
+were 0, 22, 18 and 256 bytes. Rewriting slot 1 with a changed GCM tag caused
+that slot to fail authentication, and the other three messages still
+decrypted. The complete test issued 59,136 forward and 50,176 inverse E2
+transactions. Six software regressions and the independent E1 and E2
+co-simulation targets passed as well.
+
+The 100 MHz Innovus build contains one fixed SRAM instance at
+`(75.060, 28.032) µm` in a requested `145 × 145 µm` core. Its SRAM LEF
+footprint is `43.025 × 105.552 µm`. The recorded total post-route cell area
+including the macro is `5745.255 µm²`. The SRAM signal connectivity check
+found zero issues. The M6 VDDM cross-strap and special-route trimming reduced
+the routed power check from 206 findings to 19 open special-wire segments.
+Post-route timing on the power-tuned design reported setup WNS `+7.415 ns`
+and hold WNS `+0.029 ns`, with zero violating timing paths. The physical
+release includes separate VDD, VDDM and VSS ports. The Innovus DRC report
+reached its 1,000-marker limit. Power connectivity and Calibre signoff
+remain open.
+
+The ECS03 run directory is
+`/home/hy3281/soc_project_hy3281_check_01a1f4/build/e2_sram_demo_r1/`.
+`cosim.log` and `gate_cosim/demo.log` contain the test results. `pg_tuned/`
+contains the routed DEF, GDS, gate netlists and physical reports.
+The [system diagram](docs/e2_sram_system_cn.png) shows the two co-simulation
+interfaces. The [routed SRAM delivery](physical/verification/E2_SRAM/) contains
+the repository copy of the routed DEF, netlists and report summaries.
+
+## E2 bidirectional extension
+
+With `in_inverse=1`, E2 produces `(a+b, zeta*(b-a)) mod 3329`. The Python
+inverse NTT visits the stages in reverse order and scales the outputs by
+`128⁻¹ mod 3329`. The E2 hardware shares its multiplier and Barrett reduction
+between directions. The VCS pipeline scoreboard verified an output three
+rising edges after acceptance and an initiation interval of one cycle for
+both designs, including consecutive mixed-mode requests in the extension.
+
+On ECS03, the extended E2 matched the unchanged kyber-py reference for all
+256 coefficients in each of four inverse NTT vectors. The test also verified
+an RTL forward/inverse round trip. The ML-KEM-768 and AES-GCM demonstration
+sent 13,440 forward and 8,064 inverse requests to the same simulator,
+recovered the original message, and rejected an altered tag. The E1
+forward-only demonstration and all six software regressions also passed.
+
+| E2 design | Mapped cell area (µm²) | Synthesized setup WNS at 100 MHz (ns) | Edges after acceptance | Initiation interval (cycles) |
+|---|---:|---:|---:|---:|
+| Forward-only | 878.12 | +7.63 | 3 | 1 |
+| Forward/inverse | 974.90 | +7.39 | 3 | 1 |
+
+Both Design Compiler runs used the same 10 ns SDC, with 2 ns maximum input
+and output delays, and the course TT 0.8 V / 25 °C CCS library. The extension
+added 11.02% mapped cell area. Both mapped netlists passed the VCS functional
+pipeline test with timing checks disabled.
+
+| E2 design | Post-route cell area (µm²) | Setup WNS (ns) | Hold WNS (ns) | Violating timing paths |
+|---|---:|---:|---:|---:|
+| Forward-only | 880.917 | +7.633 | +0.020 | 0 |
+| Forward/inverse | 977.080 | +7.409 | +0.021 | 0 |
+
+The Innovus runs used the same 70 × 70 µm requested core, floorplan-mode
+placement followed by separate legalization, and the same course TT cell
+view and worst-RC model at 100 MHz. The routed cell area increased by 10.92%.
+Both physical comparison builds reached the Innovus DRC report limit of
+1,000 markers, including VSS M5 special-wire minimum-step violations. Calibre
+signoff for the bidirectional layout remains open.
+
+The ECS03 run directory is
+`/home/hy3281/soc_project_hy3281_check_01a1f4/build/e2_bidir_evaluation/`.
+`validation.log` contains the co-simulation and software results. Each
+variant's `route` directory contains DEF, GDS, netlists, area and timing
+reports.
+
 ## Scope
 
 E0 computes the transform in one combinational path with registered outputs.

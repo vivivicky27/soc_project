@@ -23,7 +23,7 @@ make test
 python3 software/demo.py --message "hello NTT" --parameter 768
 ```
 
-目前 `software/` 的 butterfly 仍由 Python 执行，尚未接入 RTL 联合仿真。
+`make demo` 使用 Python butterfly。E1 和 E2 的 VCS 联合仿真入口见下文。
 详细实现和范围见 [software/README.md](software/README.md)。
 RTL 测试继续使用 `make sim`、`make sim-golden`，综合使用 `make synth`。
 
@@ -148,11 +148,13 @@ Run their VCS testbenches with `make sim-hy3281`, or run
 `make sim-e0-hy3281` and `make sim-e1-hy3281` individually. Outputs are under
 `build/e0_hy3281/` and `build/e1_hy3281/`.
 
-E2 keeps the E1 interface and pipeline latency and replaces the reduction
-operator with a Barrett reduction specialized for 3329. For the 24-bit
-product, `floor(product * 20158 / 2^26)` equals the true quotient or is one
-smaller. A single conditional subtraction normalizes the residual.
-`make sim-e2-hy3281` runs the same pipeline checks against E2.
+E2 adds an `in_inverse` input, sampled with each valid request. Tie it low for
+forward-only clients. Forward mode computes `t = b*zeta mod 3329` followed
+by `(a+t, a-t) mod 3329`. Inverse mode computes `(a+b, zeta*(b-a)) mod 3329`.
+Both directions share the multiplier and the fixed-modulus Barrett reducer.
+Results are valid three rising edges after acceptance, with an initiation
+interval of one cycle. `make sim-e2-hy3281` checks mixed-direction requests
+including back-to-back calls and bubbles.
 
 ### Running on the course ECS host
 
@@ -166,10 +168,39 @@ python3 physical/signoff.py lvs build/physical_e0 butterfly_e0_hy3281
 ```
 
 Co-simulation starts one VCS process per run and sends each butterfly request
-to RTL. It checks all 256 NTT coefficients before running the ML-KEM/AES-GCM
-demo through the same backend. Wall time includes simulator and pipe overhead.
+to RTL. E1 offloads the forward NTT. E2 checks all 256 coefficients in each
+forward or inverse test vector and offloads both transforms during the
+ML-KEM/AES-GCM demo. Python performs inverse normalization. Wall time
+includes simulator and pipe overhead.
 The request/response driver issues one request at a time. The separate VCS
 testbenches exercise back-to-back inputs.
+
+### SRAM ciphertext storage
+
+![E2 and four-slot SRAM system diagram](docs/e2_sram_system_cn.png)
+
+`butterfly_sram_top` combines bidirectional E2 with a four-slot ciphertext
+controller and one TSMC 16 nm `512 × 45` single-port SRAM hard macro. Each
+slot occupies 72 words of 32 bits. A record contains a four-byte ciphertext
+length, 12-byte nonce, AES-GCM ciphertext and tag, and zero padding. The host
+keeps the KEM ciphertext and HKDF salt indexed by slot, and holds the private
+key. Starting a write invalidates that slot until the last word is accepted.
+
+```sh
+make cosim-sram   # VCS with the course SRAM model
+make route-sram   # Design Compiler and Innovus on the ECS host
+```
+
+The demo writes all four records before it reads them back. It checks an empty
+message, text, UTF-8, and a 256-byte binary message, then rewrites one slot
+with a changed authentication tag and checks that the other slots still
+decrypt. The RTL request is captured on one rising edge, and `mem_rsp` and
+the corresponding status or read data are valid after the next rising edge.
+The physical build imports the SRAM LEF and TT Liberty view and combines the
+SRAM and standard-cell GDS views at stream-out.
+The [routed SRAM delivery](physical/verification/E2_SRAM/) contains the DEF,
+netlists, timing reports and verification summary. `ECS03_GDS.txt` records
+the GDS location and SHA-256 checksum.
 
 Synthesis reports are under `build/synth_e{0,1,2}/reports/`. The Innovus
 targets use the same SDC and floorplan for all three variants. Each physical

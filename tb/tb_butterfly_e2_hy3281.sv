@@ -8,12 +8,14 @@ module tb_butterfly_e2_hy3281;
     logic clk = 0;
     logic rst_n = 0;
     logic in_valid = 0;
+    logic in_inverse = 0;
     logic in_ready;
     logic [11:0] a = 0, b = 0, zeta = 0;
     logic [11:0] u, v;
     logic out_valid;
 
     int accepted = 0;
+    int accepted_inverse = 0;
     int completed = 0;
     int cycles = 0;
 
@@ -35,6 +37,9 @@ module tb_butterfly_e2_hy3281;
         .a(a),
         .b(b),
         .zeta(zeta),
+`ifndef E2_FORWARD_ONLY
+        .in_inverse(in_inverse),
+`endif
         .u(u),
         .v(v),
         .out_valid(out_valid)
@@ -45,13 +50,15 @@ module tb_butterfly_e2_hy3281;
         input bit valid,
         input int unsigned aa,
         input int unsigned bb,
-        input int unsigned zz
+        input int unsigned zz,
+        input bit inverse = 0
     );
         @(negedge clk);
         in_valid = valid;
         a = aa;
         b = bb;
         zeta = zz;
+        in_inverse = inverse;
     endtask
 
     // Cycle-by-cycle scoreboard
@@ -89,10 +96,16 @@ module tb_butterfly_e2_hy3281;
             exp_valid[0] = in_valid;
 
             if (in_valid) begin
-                t = (int'(b) * int'(zeta)) % Q;
+                if (in_inverse) begin
+                    exp_u[0] = (int'(a) + int'(b)) % Q;
+                    exp_v[0] = ((int'(b) + Q - int'(a)) * int'(zeta)) % Q;
+                    accepted_inverse++;
+                end else begin
+                    t = (int'(b) * int'(zeta)) % Q;
 
-                exp_u[0] = (int'(a) + t) % Q;
-                exp_v[0] = (int'(a) + Q - t) % Q;
+                    exp_u[0] = (int'(a) + t) % Q;
+                    exp_v[0] = (int'(a) + Q - t) % Q;
+                end
 
                 accepted++;
             end
@@ -145,6 +158,13 @@ module tb_butterfly_e2_hy3281;
         send(1, 1, 1, 1);
         send(1, 3328, 1, 3328);
         send(1, 0, 3328, 3328);
+`ifndef E2_FORWARD_ONLY
+        send(1, 3328, 0, 3328, 1);
+        send(1, 0, 3328, 3328, 1);
+        send(1, 3328, 3328, 3328, 1);
+        send(1, 123, 321, 17);
+        send(1, 1, 1, 0, 1);
+`endif
 
         // Bubble followed by valid requests
         send(0, 100, 200, 17);
@@ -152,11 +172,18 @@ module tb_butterfly_e2_hy3281;
 
         // Randomized input and valid patterns
         repeat (1000) begin
+            bit inverse;
+`ifdef E2_FORWARD_ONLY
+            inverse = 0;
+`else
+            inverse = ($urandom_range(0, 1) != 0);
+`endif
             send(
                 ($urandom_range(0, 4) != 0),
                 $urandom_range(0, 3328),
                 $urandom_range(0, 3328),
-                $urandom_range(0, 3328)
+                $urandom_range(0, 3328),
+                inverse
             );
         end
 
@@ -174,8 +201,10 @@ module tb_butterfly_e2_hy3281;
         $display("ALL TESTS PASSED");
         $display("E2 PIPELINE VERIFIED");
         $display("Accepted requests: %0d", accepted);
+        $display("Accepted inverse requests: %0d", accepted_inverse);
         $display("Completed results: %0d", completed);
         $display("Checked cycles: %0d", cycles);
+        $display("Verified latency: 3 rising edges after acceptance. Initiation interval: 1 cycle.");
         $display("--------------------------------");
 
         $finish;

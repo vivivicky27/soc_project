@@ -1,6 +1,7 @@
 PYTHON ?= python3
 DC_SHELL ?= dc_shell
 CELL_VERILOG ?= /ip/tsmc/tsmc16adfp/stdcell/VERILOG/N16ADFP_StdCell.v
+SRAM_VERILOG ?= /ip/tsmc/tsmc16adfp/sram/VERILOG/N16ADFP_SRAM_100a.v
 
 .PHONY: sim clean model-test vectors sim-golden synth sim-gate demo test software-demo software-test software-check
 demo software-demo:
@@ -48,10 +49,28 @@ sim-e0-hy3281 sim-e1-hy3281 sim-e2-hy3281: sim-%-hy3281:
 	cd build/$*_hy3281 && ./simv -l simulation.log
 
 .PHONY: cosim-e1-hy3281 cosim-e2-hy3281 synth-hy3281
+cosim-e2-hy3281: COSIM_DEFINES = +define+BUTTERFLY_BIDIRECTIONAL
+cosim-e2-hy3281: COSIM_ARGS = --bidirectional
 cosim-e1-hy3281 cosim-e2-hy3281: cosim-%-hy3281:
 	mkdir -p build/cosim_$*
-	cd build/cosim_$* && vcs -full64 -sverilog +define+BUTTERFLY_DUT=butterfly_$*_hy3281 -top butterfly_cosim_tb ../../rtl/butterfly_$*_hy3281.sv ../../tb/butterfly_cosim_tb.sv -o simv -l compile.log
-	timeout 120s $(PYTHON) software/rtl_cosim.py build/cosim_$*/simv
+	cd build/cosim_$* && vcs -full64 -sverilog +define+BUTTERFLY_DUT=butterfly_$*_hy3281 $(COSIM_DEFINES) -top butterfly_cosim_tb ../../rtl/butterfly_$*_hy3281.sv ../../tb/butterfly_cosim_tb.sv -o simv -l compile.log
+	timeout 120s $(PYTHON) software/rtl_cosim.py build/cosim_$*/simv $(COSIM_ARGS)
+
+.PHONY: cosim-sram synth-sram route-sram
+cosim-sram:
+	mkdir -p build/cosim_sram
+	cd build/cosim_sram && vcs -full64 -sverilog +notimingcheck +define+BUTTERFLY_DUT=butterfly_sram_top +define+BUTTERFLY_BIDIRECTIONAL +define+BUTTERFLY_SRAM -top butterfly_cosim_tb ../../rtl/butterfly_sram_top.sv ../../rtl/butterfly_e2_hy3281.sv ../../rtl/ciphertext_store.sv ../../tb/butterfly_cosim_tb.sv $(SRAM_VERILOG) -o simv -l compile.log
+	timeout 120s $(PYTHON) software/sram_demo.py build/cosim_sram/simv
+
+synth-sram:
+	mkdir -p build/synth_sram
+	cd build/synth_sram && BUTTERFLY_TOP=butterfly_sram_top $(DC_SHELL) -f ../../synth/run.tcl -output_log_file synthesis.log
+	test -s build/synth_sram/netlist/butterfly_sram_top_mapped.v
+
+route-sram: synth-sram
+	mkdir -p build/physical_sram
+	cd build/physical_sram && BUTTERFLY_SRAM=1 BUTTERFLY_FLOORPLAN_PLACE=1 BUTTERFLY_NETLIST=../synth_sram/netlist/butterfly_sram_top_mapped.v innovus -stylus -no_gui -batch -files ../../physical/run.tcl -log innovus
+	test -s build/physical_sram/routed.gds
 
 synth-hy3281:
 	for variant in e0 e1 e2; do \

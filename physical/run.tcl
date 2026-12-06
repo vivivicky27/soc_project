@@ -7,13 +7,28 @@ proc implement {} {
     set collateral $pdk_root/source/DAFP0203001_2_X/Executable_Package/Collaterals
     set apr $collateral/Tech/APR/N16ADFP_APR_Innovus
     set cells $collateral/IP/stdcell/N16ADFP_StdCell
+    set with_sram [info exists ::env(BUTTERFLY_SRAM)]
+    set lefs [list $apr/N16ADFP_APR_Innovus_11M.10a.tlef $cells/LEF/lef/N16ADFP_StdCell.lef]
+    set stream_libraries [list $pdk_root/stdcell/GDS/N16ADFP_StdCell.gds]
+    set core_size {70 70 9 9 9 9}
+    if {$with_sram} {
+        lappend lefs $pdk_root/sram/LEF/N16ADFP_SRAM_100a.lef
+        lappend stream_libraries $pdk_root/sram/GDS/N16ADFP_SRAM_100a.gds
+        set core_size {145 145 9 9 9 9}
+    }
 
     set_multi_cpu_usage -local_cpu 1
     read_mmmc [file join $script_dir mmmc.tcl]
-    read_physical -lef [list $apr/N16ADFP_APR_Innovus_11M.10a.tlef $cells/LEF/lef/N16ADFP_StdCell.lef]
+    read_physical -lef $lefs
     read_netlist $::env(BUTTERFLY_NETLIST)
     init_design
-    create_floorplan -core_size {70 70 9 9 9 9} -core_margins_by die -match_to_site
+    create_floorplan -core_size $core_size -core_margins_by die -match_to_site
+    if {$with_sram} {
+        set macro [get_db insts -if {.base_cell.name == TS1N16ADFPCLLLVTA512X45M4SWSHOD}]
+        if {[llength $macro] != 1} {error "Expected one physical SRAM macro"}
+        set_db $macro .location {75.060 28.032}
+        set_db $macro .place_status fixed
+    }
     foreach {attribute value} {
         right_top_edge FILL4BWP20P90
         right_bottom_edge FILL4BWP20P90
@@ -38,7 +53,7 @@ proc implement {} {
     set left {}
     set right {}
     foreach pin [lsort -dictionary [get_db ports .name]] {
-        if {[regexp {^(u\[|v\[|out_valid$|in_ready$)} $pin]} {
+        if {[regexp {^(u\[|v\[|out_valid$|in_ready$|mem_rsp$|mem_error$|mem_rdata\[)} $pin]} {
             lappend right $pin
         } else {
             lappend left $pin
@@ -49,16 +64,23 @@ proc implement {} {
     legalize_pins
     check_pin_assignment -out_file pins.rpt
 
-    foreach supply {VDD VSS} {
+    set supplies {VDD VSS}
+    if {$with_sram} {lappend supplies VDDM}
+    foreach supply $supplies {
         if {![llength [get_db nets $supply]]} {
-            create_net -name $supply [dict get {VDD -power VSS -ground} $supply]
+            create_net -name $supply [dict get {VDD -power VSS -ground VDDM -power} $supply]
         }
         connect_global_net $supply -type pg_pin -pin_base_name $supply -all
     }
     set core [get_db current_design .core_bbox]
     add_stripes -nets {VDD VSS} -layer M4 -direction horizontal -area $core -width 0.20 -spacing 0.50 -set_to_set_distance 18 -start_from bottom -start_offset 9
     add_stripes -nets {VDD VSS} -layer M5 -direction vertical -area $core -width 0.20 -spacing 0.50 -set_to_set_distance 18 -start_from left -start_offset 9
-    route_special -connect corePin -nets {VDD VSS}
+    if {$with_sram} {
+        add_stripes -nets VDDM -layer M5 -direction vertical -area $core -width 0.20 -set_to_set_distance 18 -start_from left -start_offset 15
+        route_special -connect {corePin blockPin} -nets $supplies
+    } else {
+        route_special -connect corePin -nets $supplies
+    }
 
     # The fallback runs floorplan-mode placement and legalization separately
     # on hosts that cannot allocate memory for pre-route timing during placement.
@@ -72,17 +94,25 @@ proc implement {} {
     }
     set_db cts_use_inverters true
     clock_design
-    foreach supply {VDD VSS} {
+    foreach supply $supplies {
         connect_global_net $supply -type pg_pin -pin_base_name $supply -all
     }
     set_db timing_analysis_type ocv
     set_db timing_analysis_cppr both
     set_db route_design_with_timing_driven false
     route_design
+    if {$with_sram} {
+        source [file join $script_dir sram_supply_pins.tcl]
+        add_sram_supply_pins
+        finish_sram_power_routes
+        check_connectivity -nets $supplies -check_pg_ports -ignore_soft_pg_connects \
+            -error 5000 -out_file pg_routed.rpt
+        check_sram_signals $macro
+    }
     write_def -floorplan -netlist -routing routed.def
     write_netlist routed.v
     write_netlist routed_pg.v -phys -export_top_pg_nets
-    write_stream routed.gds -map_file $apr/N16ADFP_APR_Innovus_Gdsout_11M.10a.map -merge [list $pdk_root/stdcell/GDS/N16ADFP_StdCell.gds] -unit 1000 -mode ALL
+    write_stream routed.gds -map_file $apr/N16ADFP_APR_Innovus_Gdsout_11M.10a.map -merge $stream_libraries -unit 1000 -mode ALL
     check_drc -out_file drc.rpt
     check_connectivity -out_file connectivity.rpt
     report_area > area.rpt

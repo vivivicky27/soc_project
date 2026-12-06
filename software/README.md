@@ -14,9 +14,9 @@
 AES-GCM 加密 / 解密消息，并验证认证标签
 ```
 
-ML-KEM 内部的正向 NTT 已替换成我们自己的完整 256 点调度，每次调度
-调用 896 次 butterfly。目前这些调用由 Python 完成，**没有调用 VCS、RTL
-或真实芯片**。这里可以先验证软件逻辑，为后续接入硬件提供基线。
+ML-KEM 的正向 NTT 使用项目的 256 点调度，每次变换调用 896 次 butterfly。
+`make demo` 使用 Python。仓库根目录的 `make cosim-e1-hy3281` 将正向
+butterfly 交给 VCS，`make cosim-e2-hy3281` 将正向和逆向 butterfly 都交给 VCS。
 
 ## 运行
 
@@ -61,9 +61,9 @@ python3 demo.py --message "你好，测试消息" --parameter 1024
 | `THIRD_PARTY.md` | 依赖来源、版本和 wheel 校验值 |
 | `SOFTWARE_RESULTS.md` | 已执行的测试和结果 |
 
-ML-KEM 的其余计算（采样、哈希、逆 NTT、NTT 域乘法、编码、封装/解封装）
-复用 kyber-py。HKDF 和 AES-GCM 使用 cryptography。第三方代码没有修改；
-自定义 NTT 通过对象级别的子类接入，不全局修改参考实现，方便独立对照。
+ML-KEM 的采样、哈希、NTT 域乘法、编码、封装和解封装复用 kyber-py。
+纯软件和 E1 联合仿真也使用 kyber-py 的逆 NTT。HKDF 和 AES-GCM 使用
+cryptography。项目通过对象级别的子类替换 NTT 后端，保留独立的参考实现。
 
 ## NTT 如何接到现有硬件接口
 
@@ -80,10 +80,12 @@ v = (a - t) % 3329
 ML-KEM 库可能产生带符号中间系数，adapter 会在 NTT 边界先对 3329 取模。
 旋转因子由 17 的幂及 7 位反转顺序生成，不使用官方 C 代码中的 Montgomery 表。
 
-下一步可以实现同样调用形式的 RTL backend：把输入送进仿真器，驱动时钟和
-`in_valid`，等 `out_valid` 后返回结果。只需把它传入
-`make_mlkem(768, backend=rtl_backend)`；完整 NTT 的调度仍由 Python 负责。
-这个桥接程序尚未实现，不能把当前演示称为软硬件联合仿真。
+`rtl_cosim.py` 将操作数送进 VCS，等待 `out_valid` 后取回结果。
+E2 的 `in_inverse=1` 使用 `(a+b, zeta*(b-a)) mod 3329`。Python 按逆序取
+旋转因子，调度 896 次逆向 butterfly，并在最后把系数乘以 `128⁻¹ mod 3329`。
+可用 `make_mlkem(768, backend=forward, inverse_backend=inverse)` 接入双向后端。
+默认 ML-KEM-768 联合仿真执行 15 次正向变换和 9 次逆向变换，包括解封装
+内部的重封装检查。
 
 ## 验证范围
 
@@ -94,4 +96,4 @@ ML-KEM 库可能产生带符号中间系数，adapter 会在 NTT 边界先对 33
 
 这些是课程功能验证，不是 NIST 认证或完整 ACVP 验证。kyber-py 定位为学习
 实现，本项目用于课程演示；没有做生产安全、常数时间或性能保证。
-软件基线无需布局布线，仿真桥接和 ASIC 物理设计后续单独进行。
+纯软件基线无需 VCS 或布局布线工具。
