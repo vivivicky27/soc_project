@@ -209,8 +209,10 @@ reports, and Innovus DRC and connectivity reports. The two Calibre commands
 can be repeated for E1 and E2. Inspect the rule counts and LVS comparison in
 `DRC.rep` and `lvs.rep` before reporting signoff.
 
-The [implementation report](IMPLEMENTATION_RESULTS.md) records the completed
-ECS runs. On a busy ECS host, run the Innovus variants serially. The successful
+The [final E0/E1/E2 comparison](IMPLEMENTATION_RESULTS.md#final-e0-e1-and-e2-comparison)
+and [SRAM extension result](IMPLEMENTATION_RESULTS.md#extension-result--e2-with-sram-ciphertext-storage)
+record the completed ECS runs. On a busy ECS host, run the Innovus variants
+serially. The successful
 E0/E2 runs used one Innovus worker, single-threaded compression
 (`PIGZ=-p1`), two pinned CPUs and a 128 MiB hard stack limit.
 `make route-e1-recovery-hy3281` runs E1's low-memory placement fallback and

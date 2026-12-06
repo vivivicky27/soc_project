@@ -2,10 +2,52 @@
 
 The [final physical verification package](physical/verification/) records the
 latest ECS03 results for Messenger and E0–E2. All four passed module-level
-Calibre DRC, BOX LVS and post-route setup and hold at 100 MHz. The measurements
-below record the earlier implementation runs.
+Calibre DRC, BOX LVS and post-route setup and hold at 100 MHz.
 
-## E2 with SRAM ciphertext storage
+## Final E0, E1 and E2 comparison
+
+The comparison uses the final routed layouts for the forward Butterfly from the
+Lab 6 verification release (`8c14159`). E0 is the unpipelined baseline.
+E1 pipelines the same arithmetic. E2 retains the pipeline and uses a Barrett
+reduction specialized for modulus 3329.
+
+| Final routed design | Cell area (µm²) | Core row utilization | Critical path arrival (ns) | Setup WNS at 100 MHz (ns) | Hold WNS at 100 MHz (ns) | Shortest passing period (ns) | Frequency at passing period (MHz) | Output edges after acceptance | Initiation interval (cycles) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| E0 | 507.51 | 28.72% | 6.7518 | +3.1389 | +0.0176 | 6.87 | 145.6 | 0 | 1 |
+| E1 | 757.80 | 33.04% | 3.5507 | +6.3567 | +0.0119 | 3.65 | 274.0 | 3 | 1 |
+| E2 (forward-only) | 880.92 | 32.67% | 2.3670 | +7.5416 | +0.0116 | 2.46 | 406.5 | 3 | 1 |
+
+- **Area and utilization.** PrimeTime reports the linked cell area. Core
+  row utilization divides that area by the site-row area in each final DEF.
+  The row areas are 1767.277, 2293.350 and 2696.717 µm², respectively.
+  E1 used floorplan-mode placement and separate legalization after the default
+  timing-driven placement hit the ECS host memory limit.
+- **Timing.** All three used the TSMC 16 nm TT 0.8 V / 25 °C CCS library,
+  worst-RC Quantus SPEF and the same 2 ns maximum input and output delays.
+  Critical path arrival is the reported arrival time of the worst setup path
+  at 100 MHz and includes the applied input delay for port-started paths.
+  The frequency column is `1000 / period_ns`. PrimeTime passed setup and hold
+  at the listed periods. Setup failed at the next 0.01 ns step below each one.
+  These frequencies are single-corner STA results under the course I/O budget.
+- **Cycle convention.** E0 publishes its registered output on the accepting
+  edge, after the input combinational path has settled. E1 and E2 publish
+  three rising edges later. Each variant can accept one request per cycle.
+
+E1 increases routed cell area by **49.3%** over E0 and raises the tested
+frequency by **88.2%**. E2 adds **16.2%** area over E1 and raises the tested
+frequency by **48.4%**, with the same latency and initiation interval.
+
+The archived VCS run took **0.895 s for E1** and **0.677 s for E2** for the
+forward NTT check plus the ML-KEM/AES-GCM demonstration. These wall-clock
+times include the serial simulator bridge and process overhead.
+
+The final layout and 100 MHz reports are under
+[physical verification](physical/verification/). The period sweep and its
+per-period reports are under `build/c6_timing_check/` in the ECS03 run directory.
+
+## Extension result — E2 with SRAM ciphertext storage
+
+**Functional acceptance and place-and-route complete. Physical signoff open.**
 
 ECS03 VCS co-simulation used the course TSMC `512 × 45` SRAM model. Both
 the RTL and synthesized-netlist runs stored four ciphertext records before
@@ -99,13 +141,7 @@ NTT schedule run in Python. VCS executes the Butterfly calls in co-simulation.
 | Full NTT with E2 in VCS | All 256 output coefficients matched after 896 RTL transactions |
 | ML-KEM-768 and AES-GCM with E1 or E2 | 15 transforms and 13,440 RTL transactions per demonstration. Shared secrets matched, plaintext recovered, and the modified tag was rejected |
 
-One measured run took 0.895 s for E1 and 0.677 s for E2, including the standalone
-NTT, application demonstration, and simulator process overhead. The serial
-driver waits for each response, so these times do not measure ASIC throughput.
-E1 and E2 produce a result three rising edges after acceptance and both have
-an initiation interval of one clock cycle.
-
-## Logical synthesis
+## Earlier logical synthesis results
 
 Design Compiler used a 10 ns clock, the TSMC 16 nm TT 0.8 V / 25 C library,
 and the same I/O timing assumptions for all three designs.
@@ -119,7 +155,10 @@ and the same I/O timing assumptions for all three designs.
 E2 used 16.2% more mapped area than E1 and improved setup slack by 0.53 ns
 under those constraints. The measurements precede placement and routing.
 
-## Routed implementations
+## Earlier routed implementations
+
+These exploratory results preceded the Lab 6 verification release used in the
+[final comparison](#final-e0-e1-and-e2-comparison).
 
 Innovus exported DEF, GDS and physical Verilog for all three variants. The
 timing view uses TT cell timing and the course worst-RC Quantus model. E1 used
