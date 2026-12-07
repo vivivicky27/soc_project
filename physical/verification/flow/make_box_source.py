@@ -9,8 +9,8 @@ cdl = cdl_path.read_text()
 deck = deck_path.read_text()
 cells = sorted(set(re.findall(r'^LVS BOX "([^"]+)"', deck, re.M)))
 includes = re.findall(r'^\.INCLUDE "([^"]+)"', cdl, re.I | re.M)
-if not cells or len(includes) != 1:
-    raise ValueError('Expected the BOX cell list and one library include')
+if not cells or not includes:
+    raise ValueError('Expected the BOX cell list and PDK library includes')
 
 match = re.search(rf'^\.SUBCKT {top_name}\b.*?^\.ENDS[^\n]*', cdl, re.I | re.M | re.S)
 if not match:
@@ -24,16 +24,28 @@ used_cells = set(re.findall(r'^X\S+\s+(\S+)\s+\$PINS', top, re.M))
 if used_cells != set(cells):
     raise ValueError(f'BOX cell list differs from instantiated types: {used_cells ^ set(cells)}')
 
-library = Path(includes[0]).read_text()
-definitions = dict(re.findall(r'^\.SUBCKT\s+(\S+)\s+([^\r\n]+)', library, re.I | re.M))
+definitions = {}
+for include in includes:
+    library = Path(include).read_text()
+    library = re.sub(r'\r?\n[ \t]*\+[ \t]*', ' ', library)
+    for cell, pins in re.findall(r'^\.SUBCKT[ \t]+(\S+)[ \t]+([^\r\n]+)', library, re.I | re.M):
+        if cell in used_cells:
+            if cell in definitions:
+                raise ValueError(f'Duplicate PDK definition for {cell}')
+            definitions[cell] = pins.split()
+
 views = []
 for cell in cells:
-    ports = [p for p in definitions[cell].split() if p.upper() not in {'VPP', 'VBB'}]
-    if not {'VDD', 'VSS'}.issubset(ports):
+    ports = [p for p in definitions[cell] if p.upper() not in {'VPP', 'VBB'}]
+    required_supplies = {'VDD', 'VSS'}
+    if cell == 'TS1N16ADFPCLLLVTA512X45M4SWSHOD':
+        required_supplies.add('VDDM')
+    if not required_supplies.issubset(ports):
         raise ValueError(f'Missing supply pins for {cell}')
-    views.append(f'.SUBCKT {cell} {" ".join(ports)}\n.ENDS')
+    lines = [' '.join(ports[start:start + 12]) for start in range(0, len(ports), 12)]
+    views.append(f'.SUBCKT {cell} ' + '\n+ '.join(lines) + '\n.ENDS')
 
 output_path.write_text(
-    '$ Standard-cell BOX port views. Unbound VPP/VBB excluded from this interface-only run.\n'
+    '$ PDK BOX port views. Unbound VPP/VBB excluded from this interface-only run.\n'
     '*.BUSDELIMITER [\n\n' + '\n\n'.join(views) + '\n\n' + top + '\n'
 )

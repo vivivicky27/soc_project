@@ -4,6 +4,8 @@ Final ECS03 implementation results at 100 MHz with the course TSMC 16 nm kit.
 The E2 layout and reports below cover the forward-only RTL from commit
 `8c14159`. See the [implementation results](../../IMPLEMENTATION_RESULTS.md#e2-bidirectional-extension)
 for the forward/inverse extension.
+The [ECS04 verification results](../../IMPLEMENTATION_RESULTS.md#ecs04-chip-drc-with-ap-supply-routing)
+cover the final bidirectional E2 and SRAM layouts.
 
 | Design | Setup WNS (ns) | Hold WNS (ns) | Module DRC | Course chip DRC | BOX LVS (both runs) | PG routing and ports | PG with well layers |
 |---|---:|---:|---:|---:|---|---:|---:|
@@ -81,12 +83,23 @@ innovus -stylus -no_gui -batch -files "$RELEASE_FLOW/generate_signoff_files.tcl"
 innovus -stylus -no_gui -batch -files "$RELEASE_FLOW/audit_pg.tcl"
 ```
 
-For BOX LVS, use a fresh directory on ECS and run the following with the
-ECS path to the merged GDS and the course project's prepared Calibre TVF
-deck. The deck must contain the baseline `ntt_butterfly` primary and the
-local `routed.gds` and `source.cdl` paths.
+For BOX LVS, use a fresh directory on ECS and pass the merged GDS, its PG
+netlist, and the TSMC TVF deck. The wrapper accepts either the installed course
+deck or a prepared deck with the `ntt_butterfly` primary. Set `DESIGN_TOP` to
+`butterfly_sram_top` for the SRAM version so the wrapper loads both PDK
+interface libraries.
 
 ```sh
+CALIBRE_BASE_DECK=/ip/tsmc/tsmc16adfp/tech/LVS/N16ADFP_LVS_Calibre/MAIN_DECK/CCI_FLOW/N16ADFP_LVS_Calibre
 bash "$RELEASE_FLOW/box_verify.sh" "$CALIBRE_BASE_DECK" \
   "$RELEASE_FLOW/make_box_source.py" "$FINAL_GDS" "$inputs/routed_pg.v" "$DESIGN_TOP"
+```
+
+For the final ECS04 floorplans, run the AP supply script in Innovus after
+loading the corrected signoff layout with standard-cell fillers. Export the
+updated DEF and GDS and regenerate Calibre dummy fill before checking DRC.
+
+```tcl
+source $::env(RELEASE_FLOW)/add_ap_supply_rails.tcl
+add_ap_supply_rails
 ```

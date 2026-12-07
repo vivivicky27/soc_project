@@ -5,15 +5,27 @@ generator="$(realpath "$2")"
 gds="$(realpath "$3")"
 verilog="$(realpath "$4")"
 top="$5"
-library=/ip/tsmc/tsmc16adfp/stdcell/SPICE/N16ADFP_StdCell_100b.spi
+pdk=/ip/tsmc/tsmc16adfp
+library=$pdk/stdcell/SPICE/N16ADFP_StdCell_100b.spi
+library_options=(-s "$library" -lsr "$library")
+lvs_rules=$pdk/tech/LVS/N16ADFP_LVS_Calibre/MAIN_DECK/CCI_FLOW
+if [[ $top == butterfly_sram_top ]]; then
+    library=$pdk/sram/SPICE/N16ADFP_SRAM_100a.spi
+    library_options+=(-s "$library" -lsr "$library")
+fi
 unset MGC_FDI_OA_VERSION
 ln -s "$gds" routed.gds
-v2lvs -v "$verilog" -s "$library" -lsr "$library" -s0 VSS -s1 VDD -o full_source.cdl > v2lvs.log 2>&1
+v2lvs -v "$verilog" "${library_options[@]}" -s0 VSS -s1 VDD -o full_source.cdl > v2lvs.log 2>&1
 head=$(awk '/^tvf::VERBATIM \{/ {print NR; exit}' "$base")
 {
   head -n "$head" "$base"
   awk '/^X.* \$PINS/ {print "LVS BOX \"" $2 "\""}' full_source.cdl | sort -u
-  tail -n "+$((head+1))" "$base" | sed -e '/^LVS BOX /d' -e "s/\"ntt_butterfly\"/\"$top\"/g"
+  tail -n "+$((head+1))" "$base" | sed \
+    -e '/^LVS BOX /d' \
+    -e "s/\"\(ntt_butterfly\|lvs_top\)\"/\"$top\"/g" \
+    -e 's/"lvs_top\.gds"/"routed.gds"/' \
+    -e 's/"lvs_top\.cdl"/"source.cdl"/' \
+    -e "s|^INCLUDE \./DFM/lod_measure\.encrypt|INCLUDE \"$lvs_rules/DFM/lod_measure.encrypt\"|"
 } > lvs_box.svrf
 python3 "$generator" full_source.cdl lvs_box.svrf source.cdl "$top"
 for attempt in $(seq 1 10); do

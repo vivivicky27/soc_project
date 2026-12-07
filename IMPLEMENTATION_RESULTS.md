@@ -78,6 +78,128 @@ The [system diagram](docs/e2_sram_system_cn.png) shows the two co-simulation
 interfaces. The [routed SRAM delivery](physical/verification/E2_SRAM/) contains
 the repository copy of the routed DEF, netlists and report summaries.
 
+## ECS04 routing results for bidirectional E2 and SRAM
+
+The M4 power stripes align with the standard-cell rails, and the widened M5
+stripes contain the stacked-via enclosures. The SRAM power ports connect
+directly to M5. Standard-cell power routing in the SRAM build uses M1–M5,
+and the VDDM stripes retain their M6 cross-connection. The SRAM's 63 tied-low
+loads are driven by local tie cells with at most two loads per driver, which
+cleared the post-route maximum-capacitance violation.
+
+| Routed design | Innovus DRC | Signal connectivity findings | Routed power connectivity findings | Setup WNS at 100 MHz (ns) | Hold WNS at 100 MHz (ns) |
+|---|---:|---:|---:|---:|---:|
+| Bidirectional E2 | 0 | 0 | 0 | +7.406 | +0.019 |
+| Bidirectional E2 + SRAM | 0 | 0 | 0 | +7.416 | +0.029 |
+
+Both builds had zero setup, hold and maximum-capacitance violations in the
+course TT/worst-RC view.
+The Innovus DRC check was uncapped. The power connectivity check included the
+top-level supply ports and covered the routing layers. The subsequent
+[Calibre and well-layer checks](#ecs04-calibre-and-well-layer-verification)
+used the filled release layouts.
+
+The routed SRAM netlist also passed the VCS functional demonstration. All four
+messages were recovered, and changing one slot's authentication tag caused
+only that slot to fail. The log is in `build/physical_sram/gate_check/demo.log`.
+
+The build directories `build/physical_e2/` and `build/physical_sram/` contain
+the DEF, GDS, logical and power netlists, and timing and rule reports from the
+`route-e2-hy3281` and `route-sram` Make targets. The signal and routed supply
+checks are in `signals_routed.rpt` and `pg_routed.rpt`.
+
+## ECS04 Calibre and well-layer verification
+
+These results cover the release before AP routing. The subsequent [chip DRC
+results with AP supply routing](#ecs04-chip-drc-with-ap-supply-routing) supersede
+the chip DRC counts below.
+
+The signoff layouts include corrected endcaps, standard-cell fillers, and
+Calibre FEOL and BEOL dummy fill. The E2 signoff layout uses footprint-matched
+SVT cells and passed the post-route timing and VCS gate-level checks. The SRAM
+layout retains the routed design's functional cells and connections, including
+the three separate VDD, VDDM and VSS supply nets.
+
+| Design | Calibre module DRC (2,120 checks) | Calibre course chip DRC (2,299 checks) | BOX LVS, including physical cells | Calibre ERC (10 checks) | Innovus PG, including well layers |
+|---|---:|---:|---|---:|---:|
+| Bidirectional E2 | 0 | 1 (`AP.DN.1.T`) | Correct, 68 ports, 2,145 nets, 7,285 instances | 0 | 0 |
+| Bidirectional E2 + SRAM | 0 | 1 (`AP.DN.1.T`) | Correct, 146 ports, 2,613 nets, 15,968 instances | 0 | 0 |
+
+At 100 MHz in the TT/worst-RC view, the corrected E2 layout had setup and
+hold margins of +7.234 ns and +0.013 ns. The corrected SRAM layout had margins
+of +7.393 ns and +0.002 ns. Both runs reported zero violating paths and zero
+maximum-capacitance violations. The reports are under
+`build/signoff_e2/finished_p_top/` and `build/signoff_sram/edges/timing/`.
+
+The chip results use the course chip boundary. Both layouts have 0% AP top
+metal density against a 10% chip-level minimum. The same marker persisted
+when the chip rule deck's `WITH_APRDL` option was disabled. The module runs
+used the PDK's module scope.
+
+The well review matched the original Innovus endpoint markers to separate
+NW/PW access rectangles in the tap-cell LEF. Reading same-pin alternate
+PORTs together produced zero continuity findings including the well layers.
+Both designs passed the 15 µm tap spacing check. Independent Calibre runs
+without BOX declarations confirmed zero ERC findings on both final module
+streams. Device-level LVS returned `NOT COMPARED` with `Nothing in layout`.
+The installed course SPICE files provide pin definitions for the standard
+cells and the SRAM macro. A transistor-level comparison still requires
+device-level reference views.
+
+| Design | Final GDS | Calibre reports | Innovus well report |
+|---|---|---|---|
+| Bidirectional E2 | [Module](build/signoff_e2/fill_p_top/butterfly_e2_hy3281_module_filled.gds.gz), [chip](build/signoff_e2/fill_p_top/butterfly_e2_hy3281_filled.gds.gz) | [Module DRC](build/signoff_e2/drc_module_p_top/DRC.rep), [chip DRC](build/signoff_e2/drc_chip_p_top/DRC.rep), [BOX LVS](build/signoff_e2/box_module_p_top/lvs.rep), [ERC](build/signoff_wells/e2/p_top_module_devices/calibre_erc.sum) | [PG and well layers](build/signoff_e2/finished_p_top/pg_all.rpt) |
+| Bidirectional E2 + SRAM | [Module](build/signoff_sram/edges/module.gds), [chip](build/signoff_sram/edges/chip.gds) | [Module DRC](build/signoff_sram/edges/module/DRC.rep), [chip DRC](build/signoff_sram/edges/chip/DRC.rep), [BOX LVS](build/signoff_sram/edges/box_module/lvs.rep), [ERC](build/signoff_wells/sram/final_module_devices/calibre_erc.sum) | [PG and well layers](build/signoff_wells/sram/final_merged_readback/pg_with_well_layers.rpt) |
+
+## ECS04 chip DRC with AP supply routing
+
+The [E2 backup](physical/verification/E2_BIDIR_AP/) and [SRAM backup](physical/verification/E2_SRAM_AP/) contain the routed DEFs, netlists, timing summaries, verification results, and GDS checksums. The GDS and detailed build logs are stored on the course host.
+
+The final chip streams include four E2 and six SRAM AP supply stripes, each
+with two RV landings on M11. New M10 straps connect the M11 rails to VDD and
+VSS on the M5 mesh. The SRAM VDDM port retains its separate supply network.
+The final DEFs preserve the signal routes and pin geometry. Calibre dummy
+fill was regenerated for the new supply geometry.
+
+| Final chip | Calibre chip DRC (2,299 rules) | Calibre module DRC (2,120 rules) | BOX LVS | ERC | Setup / hold WNS at 100 MHz |
+|---|---:|---:|---|---:|---|
+| Bidirectional E2 | 0 | 0 | Correct | 0 | +7.234 / +0.013 ns |
+| Bidirectional E2 + SRAM | 0 | 0 | Correct | 0 | +7.393 / +0.002 ns |
+
+`AP.DN.1.T` ran with both `FULL_CHIP` and `WITH_APRDL` enabled and reported
+zero findings for both designs. Innovus reported zero signal and supply
+connectivity findings, including the well layers, and zero timing violations.
+
+| Final chip | Deliverables | Reports |
+|---|---|---|
+| Bidirectional E2 | [Chip GDS](build/signoff_e2_ap/fill/butterfly_e2_hy3281_filled.gds.gz), [DEF](build/signoff_e2_ap/trimmed/routed.def) | [Chip DRC](build/signoff_e2_ap/drc_chip/DRC.rep), [BOX LVS](build/signoff_e2_ap/box_all/lvs.rep), [ERC](build/signoff_e2_ap/box_all/calibre_erc.sum) |
+| Bidirectional E2 + SRAM | [Chip GDS](build/signoff_sram_ap_trim/chip.gds), [DEF](build/signoff_sram_ap_trim/routed_ap.def) | [Chip DRC](build/signoff_sram_ap_trim/chip/DRC.rep), [BOX LVS](build/signoff_sram_ap_trim/box_chip/lvs.rep), [ERC](build/signoff_sram_ap_trim/box_chip/calibre_erc.sum) |
+
+Device-level LVS on the exact final chip streams returned `NOT COMPARED` with
+`Nothing in layout`. The installed SPICE views contain port definitions and the
+delivered SRAM GDS master hierarchy lacks the device drawing layers used by
+the extraction deck. A transistor-level comparison still requires matching
+transistor-level source and layout views and a device extraction setup that
+recognizes them. [E2 device report](build/signoff_e2_ap/device_lvs/lvs.rep)
+and [SRAM device report](build/signoff_sram_ap_trim/device_lvs/lvs.rep).
+
+### Dedicated Calibre antenna DRC
+
+The installed TSMC N16ADFP antenna deck
+`N16ADFP_DRC_Calibre_11M_ANT.11_1a.encrypt` ran on the merged GDS with hierarchy
+enabled. Each run executed 48 rules and returned zero findings. The two SRAM
+inputs each contain an instance and the GDS definition of the SRAM macro.
+
+| GDS | Antenna rule checks | Results |
+|---|---:|---:|
+| [Bidirectional E2, final AP chip GDS](build/antenna_e2/DRC.rep) | 48 | 0 |
+| [E2 + SRAM, before Calibre dummy fill](build/antenna_sram/before_dummy_fill/DRC.rep) | 48 | 0 |
+| [E2 + SRAM, final AP chip GDS after dummy fill](build/antenna_sram/after_dummy_fill/DRC.rep) | 48 | 0 |
+
+The SRAM LEF's `CLK` pin has no `ANTENNAGATEAREA` attribute. The reported
+antenna result comes from the dedicated Calibre GDS run. The device-level
+LVS result is recorded above.
+
 ## E2 bidirectional extension
 
 With `in_inverse=1`, E2 produces `(a+b, zeta*(b-a)) mod 3329`. The Python

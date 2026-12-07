@@ -1,19 +1,26 @@
-# Put each top-level supply pin inside an existing M5 stripe at the bottom
-# of the 145 um SRAM floorplan. The VDDM stripe at x=78.1 also crosses SRAM.
-proc add_sram_supply_pins {} {
-    foreach {supply center_x} {VDD 18.100 VSS 18.800 VDDM 78.100} {
-        create_physical_pin -name $supply -net $supply -layer M5 \
-            -rect [list [expr {$center_x - 0.05}] 9.500 \
-                        [expr {$center_x + 0.05}] 10.500]
-    }
-}
-
 proc finish_sram_power_routes {} {
     # Cross-connect the vertical VDDM stripes below the SRAM on M6.
     add_stripes -nets VDDM -layer M6 -direction horizontal \
         -area {9.000 14.000 153.000 16.000} -width 0.24 \
         -set_to_set_distance 12 -start_from bottom -start_offset 0.8
     edit_trim_routes -nets {VDD VSS VDDM}
+}
+
+proc split_sram_tie_loads {supplies} {
+    # Synthesis maps the SRAM's tied-low inputs to a single driver. Cluster
+    # those sinks so the local tie cells satisfy the library capacitance limit.
+    set tie_cells {TIEHBWP20P90LVT TIELBWP20P90LVT}
+    delete_tieoffs -cells TIELBWP20P90LVT
+    set_db add_tieoffs_max_fanout 2
+    set_db add_tieoffs_max_distance 5
+    set_db add_tieoffs_cells $tie_cells
+    add_tieoffs -lib_cell $tie_cells -keep_existing true -prefix SRAM_TIE
+    place_eco -fix_placed_insts true
+    foreach supply $supplies {
+        connect_global_net $supply -type pg_pin -pin_base_name $supply -all
+    }
+    route_eco
+    check_tieoffs > tieoffs.rpt
 }
 
 proc check_sram_signals {macro} {

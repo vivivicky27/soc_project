@@ -1,4 +1,26 @@
 # Invoke from an isolated build directory with BUTTERFLY_NETLIST set.
+proc add_aligned_power_mesh {core} {
+    # Match the M4 stripe phase to the VDD and VSS standard-cell rails.
+    # The first VDD stripe is centered at y=20.556 um. A 17.28 um pitch
+    # is 15 same-net rail pitches and the VSS stripe is offset by 1.728 um.
+    add_stripes -nets {VDD VSS} -layer M4 -direction horizontal -area $core \
+        -width 0.36 -spacing 1.368 -set_to_set_distance 17.28 \
+        -start_from bottom -start_offset 11.40
+    # Contain the 0.216 um stacked-via enclosure without moving the stripe centers.
+    add_stripes -nets {VDD VSS} -layer M5 -direction vertical -area $core \
+        -width 0.24 -spacing 0.46 -set_to_set_distance 18 \
+        -start_from left -start_offset 8.98
+}
+
+proc add_power_ports {supplies} {
+    set stripe_centers {VDD 18.100 VSS 18.800 VDDM 78.100}
+    foreach supply $supplies {
+        set center [dict get $stripe_centers $supply]
+        create_physical_pin -name $supply -net $supply -layer M5 \
+            -rect [list [expr {$center - 0.05}] 9.500 [expr {$center + 0.05}] 10.500]
+    }
+}
+
 proc implement {} {
     global pdk_root constraints
     set script_dir [file dirname [file normalize [info script]]]
@@ -22,6 +44,7 @@ proc implement {} {
     read_physical -lef $lefs
     read_netlist $::env(BUTTERFLY_NETLIST)
     init_design
+    set aligned_power [expr {$with_sram || [get_db current_design .name] eq "butterfly_e2_hy3281"}]
     create_floorplan -core_size $core_size -core_margins_by die -match_to_site
     if {$with_sram} {
         set macro [get_db insts -if {.base_cell.name == TS1N16ADFPCLLLVTA512X45M4SWSHOD}]
@@ -73,11 +96,24 @@ proc implement {} {
         connect_global_net $supply -type pg_pin -pin_base_name $supply -all
     }
     set core [get_db current_design .core_bbox]
-    add_stripes -nets {VDD VSS} -layer M4 -direction horizontal -area $core -width 0.20 -spacing 0.50 -set_to_set_distance 18 -start_from bottom -start_offset 9
-    add_stripes -nets {VDD VSS} -layer M5 -direction vertical -area $core -width 0.20 -spacing 0.50 -set_to_set_distance 18 -start_from left -start_offset 9
+    if {$aligned_power} {
+        add_aligned_power_mesh $core
+    } else {
+        add_stripes -nets {VDD VSS} -layer M4 -direction horizontal -area $core -width 0.20 -spacing 0.50 -set_to_set_distance 18 -start_from bottom -start_offset 9
+        add_stripes -nets {VDD VSS} -layer M5 -direction vertical -area $core -width 0.20 -spacing 0.50 -set_to_set_distance 18 -start_from left -start_offset 9
+    }
     if {$with_sram} {
-        add_stripes -nets VDDM -layer M5 -direction vertical -area $core -width 0.20 -set_to_set_distance 18 -start_from left -start_offset 15
-        route_special -connect {corePin blockPin} -nets $supplies
+        add_stripes -nets VDDM -layer M5 -direction vertical -area $core \
+            -width 0.20 -set_to_set_distance 18 -start_from left -start_offset 15
+        # This stripe crosses the SRAM's VDD M4 ports near its right edge.
+        # The SRAM ports connect directly to M5. Limit standard-cell power
+        # routing to the stripes on M1–M5 to avoid M6 jogs over those ports.
+        add_stripes -nets VDD -layer M5 -direction vertical \
+            -area {114.88 8.976 115.20 153.99} -width 0.24 \
+            -set_to_set_distance 18 -start_from left -start_offset 0
+        route_special -connect core_pin -nets {VDD VSS} -core_pin_target stripe \
+            -layer_change_range {M1 M5} -crossover_via_layer_range {M1 M5} \
+            -target_via_layer_range {M1 M5} -allow_jogging 0
     } else {
         route_special -connect corePin -nets $supplies
     }
@@ -101,19 +137,29 @@ proc implement {} {
     set_db timing_analysis_cppr both
     set_db route_design_with_timing_driven false
     route_design
-    if {$with_sram} {
-        source [file join $script_dir sram_supply_pins.tcl]
-        add_sram_supply_pins
-        finish_sram_power_routes
+    if {$aligned_power} {
+        add_power_ports $supplies
+        if {$with_sram} {
+            source [file join $script_dir sram_supply_pins.tcl]
+            finish_sram_power_routes
+            split_sram_tie_loads $supplies
+            check_sram_signals $macro
+        } else {
+            edit_trim_routes -nets $supplies
+        }
         check_connectivity -nets $supplies -check_pg_ports -ignore_soft_pg_connects \
             -error 5000 -out_file pg_routed.rpt
-        check_sram_signals $macro
+        check_connectivity -type regular -error 5000 -out_file signals_routed.rpt
     }
     write_def -floorplan -netlist -routing routed.def
     write_netlist routed.v
     write_netlist routed_pg.v -phys -export_top_pg_nets
     write_stream routed.gds -map_file $apr/N16ADFP_APR_Innovus_Gdsout_11M.10a.map -merge $stream_libraries -unit 1000 -mode ALL
-    check_drc -out_file drc.rpt
+    if {$aligned_power} {
+        check_drc -limit 0 -out_file drc.rpt
+    } else {
+        check_drc -out_file drc.rpt
+    }
     check_connectivity -out_file connectivity.rpt
     report_area > area.rpt
     write_db routed
