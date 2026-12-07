@@ -21,11 +21,24 @@ def derive_key(shared_secret, salt):
                 info=AAD).derive(shared_secret)
 
 
-def run_demo(message=b"Hello from the NTT butterfly project!", parameter=768):
+def run_demo(message=b"Hello from the NTT butterfly project!", parameter=768, *,
+             backend=None, inverse_backend=None):
     if not isinstance(message, bytes):
         raise TypeError("message must be bytes")
-    backend = SoftwareButterfly()
-    kem = make_mlkem(parameter, backend=backend)
+    software_only = backend is None and inverse_backend is None
+    if backend is None:
+        backend = SoftwareButterfly()
+    initial_calls = backend.calls
+    inverse_calls = 0
+
+    def count_inverse(a, b, zeta):
+        nonlocal inverse_calls
+        result = inverse_backend(a, b, zeta)
+        inverse_calls += 1
+        return result
+
+    kem = make_mlkem(parameter, backend=backend,
+                     inverse_backend=None if inverse_backend is None else count_inverse)
 
     # Receiver generates its keypair; sender encapsulates using the public key.
     ek, dk = kem.keygen()
@@ -53,8 +66,9 @@ def run_demo(message=b"Hello from the NTT butterfly project!", parameter=768):
         raise RuntimeError("Tampered authentication tag was accepted")
 
     # Do not print or persist private keys, shared secrets, or AES keys.
-    return {
-        "mode": "software-only",
+    calls = backend.calls - initial_calls
+    result = {
+        "mode": "software-only" if software_only else "custom-backend",
         "algorithm": f"ML-KEM-{parameter} + HKDF-SHA256 + AES-256-GCM",
         "shared_secret_match": True,
         "plaintext_match": True,
@@ -63,10 +77,14 @@ def run_demo(message=b"Hello from the NTT butterfly project!", parameter=768):
         "kem_ciphertext_bytes": len(kem_ciphertext),
         "message_bytes": len(message),
         "aes_ciphertext_and_tag_bytes": len(ciphertext),
-        "forward_ntt_calls": backend.calls // 896,
-        "butterfly_calls": backend.calls,
+        "forward_ntt_calls": calls // 896,
+        "butterfly_calls": calls,
         "recovered_message": recovered.decode("utf-8", errors="replace"),
     }
+    if inverse_backend is not None:
+        result.update(inverse_ntt_calls=inverse_calls // 896,
+                      inverse_butterfly_calls=inverse_calls)
+    return result
 
 
 def main():

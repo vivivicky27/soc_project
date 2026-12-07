@@ -1,0 +1,15 @@
+Design: butterfly_sram_top
+ECS04 final AP release
+
+100 MHz, TSMC 16 nm TT/worst-RC
+Setup WNS: +7.393 ns, 0 violating paths
+Hold WNS: +0.002 ns, 0 violating paths
+
+Calibre course chip DRC: 2,299 checks, 0 findings
+Calibre module DRC: 2,120 checks, 0 findings
+Calibre BOX LVS: CORRECT, 146 ports, 2,613 nets, 15,968 instances matched
+Calibre ERC: 10 checks, 0 findings
+Before dummy fill antenna DRC: 48 checks, 0 findings
+Final GDS antenna DRC: 48 checks, 0 findings
+Innovus signal and power connectivity including well layers: 0 findings
+Device-level LVS: NOT COMPARED. Device-level source and layout views are required.

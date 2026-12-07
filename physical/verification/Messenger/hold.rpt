@@ -1,0 +1,377 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type min
+	-input_pins
+	-nets
+	-slack_lesser_than 1000.0000
+	-max_paths 10
+	-sort_by slack
+Design : ntt_butterfly
+Version: Y-2026.03
+Date   : Sun Nov 29 16:08:26 2026
+****************************************
+
+
+  Startpoint: v_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: v_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: min
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0065     0.0065
+  v_reg_2_/CP (DFCNQD2BWP16P90)                         0.0000     0.0065 r
+  v_reg_2_/Q (DFCNQD2BWP16P90)                          0.0519 &   0.0584 f
+  v[2] (net)                                    2
+  U100/B1 (AO22D1BWP16P90)                              0.0001 &   0.0584 f
+  U100/Z (AO22D1BWP16P90)                               0.0166 &   0.0750 f
+  n16 (net)                                     1
+  U147/I (DEL050D1BWP20P90)                             0.0000 &   0.0751 f
+  U147/Z (DEL050D1BWP20P90)                             0.0596 &   0.1346 f
+  n89 (net)                                     1
+  v_reg_2_/D (DFCNQD2BWP16P90)                          0.0000 &   0.1346 f
+  data arrival time                                                0.1346
+
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0066     0.0066
+  v_reg_2_/CP (DFCNQD2BWP16P90)                                    0.0066 r
+  clock reconvergence pessimism                         0.0000     0.0066
+  clock uncertainty                                     0.1000     0.1066
+  library hold time                                     0.0106     0.1172
+  data required time                                               0.1172
+  ------------------------------------------------------------------------------
+  data required time                                               0.1172
+  data arrival time                                               -0.1346
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      0.0174
+
+
+  Startpoint: v_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: v_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: min
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0060     0.0060
+  v_reg_0_/CP (DFCNQD2BWP16P90)                         0.0000     0.0060 r
+  v_reg_0_/Q (DFCNQD2BWP16P90)                          0.0520 &   0.0580 f
+  v[0] (net)                                    2
+  U108/B1 (AO22D1BWP16P90)                              0.0001 &   0.0580 f
+  U108/Z (AO22D1BWP16P90)                               0.0167 &   0.0747 f
+  n14 (net)                                     1
+  U145/I (DEL050D1BWP20P90)                             0.0000 &   0.0747 f
+  U145/Z (DEL050D1BWP20P90)                             0.0594 &   0.1341 f
+  n87 (net)                                     1
+  v_reg_0_/D (DFCNQD2BWP16P90)                          0.0000 &   0.1341 f
+  data arrival time                                                0.1341
+
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0060     0.0060
+  v_reg_0_/CP (DFCNQD2BWP16P90)                                    0.0060 r
+  clock reconvergence pessimism                         0.0000     0.0060
+  clock uncertainty                                     0.1000     0.1060
+  library hold time                                     0.0106     0.1167
+  data required time                                               0.1167
+  ------------------------------------------------------------------------------
+  data required time                                               0.1167
+  data arrival time                                               -0.1341
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      0.0175
+
+
+  Startpoint: v_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: v_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: min
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0068     0.0068
+  v_reg_4_/CP (DFCNQD2BWP16P90)                         0.0000     0.0068 r
+  v_reg_4_/Q (DFCNQD2BWP16P90)                          0.0521 &   0.0588 f
+  v[4] (net)                                    2
+  U92/B1 (AO22D1BWP16P90)                               0.0001 &   0.0589 f
+  U92/Z (AO22D1BWP16P90)                                0.0172 &   0.0760 f
+  n18 (net)                                     1
+  U149/I (DEL050D1BWP20P90)                             0.0000 &   0.0761 f
+  U149/Z (DEL050D1BWP20P90)                             0.0591 &   0.1351 f
+  n91 (net)                                     1
+  v_reg_4_/D (DFCNQD2BWP16P90)                          0.0000 &   0.1351 f
+  data arrival time                                                0.1351
+
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0068     0.0068
+  v_reg_4_/CP (DFCNQD2BWP16P90)                                    0.0068 r
+  clock reconvergence pessimism                         0.0000     0.0068
+  clock uncertainty                                     0.1000     0.1068
+  library hold time                                     0.0107     0.1175
+  data required time                                               0.1175
+  ------------------------------------------------------------------------------
+  data required time                                               0.1175
+  data arrival time                                               -0.1351
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      0.0176
+
+
+  Startpoint: v_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: v_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: min
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0062     0.0062
+  v_reg_1_/CP (DFCNQD2BWP16P90)                         0.0000     0.0062 r
+  v_reg_1_/Q (DFCNQD2BWP16P90)                          0.0520 &   0.0582 f
+  v[1] (net)                                    2
+  U104/B1 (AO22D1BWP16P90)                              0.0001 &   0.0583 f
+  U104/Z (AO22D1BWP16P90)                               0.0167 &   0.0749 f
+  n15 (net)                                     1
+  U146/I (DEL050D1BWP20P90)                             0.0000 &   0.0749 f
+  U146/Z (DEL050D1BWP20P90)                             0.0596 &   0.1346 f
+  n88 (net)                                     1
+  v_reg_1_/D (DFCNQD2BWP16P90)                          0.0000 &   0.1346 f
+  data arrival time                                                0.1346
+
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0063     0.0063
+  v_reg_1_/CP (DFCNQD2BWP16P90)                                    0.0063 r
+  clock reconvergence pessimism                         0.0000     0.0063
+  clock uncertainty                                     0.1000     0.1063
+  library hold time                                     0.0106     0.1169
+  data required time                                               0.1169
+  ------------------------------------------------------------------------------
+  data required time                                               0.1169
+  data arrival time                                               -0.1346
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      0.0177
+
+
+  Startpoint: u_reg_10_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_reg_10_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: min
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0056     0.0056
+  u_reg_10_/CP (DFCNQD2BWP16P90)                        0.0000     0.0056 r
+  u_reg_10_/Q (DFCNQD2BWP16P90)                         0.0521 &   0.0577 f
+  u[10] (net)                                   2
+  U73/B1 (AO22D1BWP16P90)                               0.0001 &   0.0578 f
+  U73/Z (AO22D1BWP16P90)                                0.0172 &   0.0750 f
+  n12 (net)                                     1
+  U143/I (DEL050D1BWP20P90)                             0.0000 &   0.0750 f
+  U143/Z (DEL050D1BWP20P90)                             0.0591 &   0.1340 f
+  n85 (net)                                     1
+  u_reg_10_/D (DFCNQD2BWP16P90)                         0.0000 &   0.1340 f
+  data arrival time                                                0.1340
+
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0056     0.0056
+  u_reg_10_/CP (DFCNQD2BWP16P90)                                   0.0056 r
+  clock reconvergence pessimism                         0.0000     0.0056
+  clock uncertainty                                     0.1000     0.1056
+  library hold time                                     0.0106     0.1163
+  data required time                                               0.1163
+  ------------------------------------------------------------------------------
+  data required time                                               0.1163
+  data arrival time                                               -0.1340
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      0.0178
+
+
+  Startpoint: v_reg_6_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: v_reg_6_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: min
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0070     0.0070
+  v_reg_6_/CP (DFCNQD2BWP16P90)                         0.0000     0.0070 r
+  v_reg_6_/Q (DFCNQD2BWP16P90)                          0.0522 &   0.0593 f
+  v[6] (net)                                    2
+  U84/B1 (AO22D1BWP16P90)                               0.0001 &   0.0593 f
+  U84/Z (AO22D1BWP16P90)                                0.0168 &   0.0761 f
+  n20 (net)                                     1
+  U151/I (DEL050D1BWP20P90)                             0.0000 &   0.0761 f
+  U151/Z (DEL050D1BWP20P90)                             0.0595 &   0.1356 f
+  n93 (net)                                     1
+  v_reg_6_/D (DFCNQD2BWP16P90)                          0.0000 &   0.1356 f
+  data arrival time                                                0.1356
+
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0071     0.0071
+  v_reg_6_/CP (DFCNQD2BWP16P90)                                    0.0071 r
+  clock reconvergence pessimism                         0.0000     0.0071
+  clock uncertainty                                     0.1000     0.1071
+  library hold time                                     0.0106     0.1177
+  data required time                                               0.1177
+  ------------------------------------------------------------------------------
+  data required time                                               0.1177
+  data arrival time                                               -0.1356
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      0.0179
+
+
+  Startpoint: v_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: v_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: min
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0067     0.0067
+  v_reg_3_/CP (DFCNQD2BWP16P90)                         0.0000     0.0067 r
+  v_reg_3_/Q (DFCNQD2BWP16P90)                          0.0520 &   0.0587 f
+  v[3] (net)                                    2
+  U96/B1 (AO22D1BWP16P90)                               0.0001 &   0.0587 f
+  U96/Z (AO22D1BWP16P90)                                0.0170 &   0.0758 f
+  n17 (net)                                     1
+  U148/I (DEL050D1BWP20P90)                             0.0000 &   0.0758 f
+  U148/Z (DEL050D1BWP20P90)                             0.0596 &   0.1354 f
+  n90 (net)                                     1
+  v_reg_3_/D (DFCNQD2BWP16P90)                          0.0000 &   0.1354 f
+  data arrival time                                                0.1354
+
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0067     0.0067
+  v_reg_3_/CP (DFCNQD2BWP16P90)                                    0.0067 r
+  clock reconvergence pessimism                         0.0000     0.0067
+  clock uncertainty                                     0.1000     0.1067
+  library hold time                                     0.0106     0.1173
+  data required time                                               0.1173
+  ------------------------------------------------------------------------------
+  data required time                                               0.1173
+  data arrival time                                               -0.1354
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      0.0181
+
+
+  Startpoint: v_reg_5_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: v_reg_5_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: min
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0069     0.0069
+  v_reg_5_/CP (DFCNQD2BWP16P90)                         0.0000     0.0069 r
+  v_reg_5_/Q (DFCNQD2BWP16P90)                          0.0523 &   0.0592 f
+  v[5] (net)                                    2
+  U88/B1 (AO22D1BWP16P90)                               0.0001 &   0.0592 f
+  U88/Z (AO22D1BWP16P90)                                0.0168 &   0.0760 f
+  n19 (net)                                     1
+  U150/I (DEL050D1BWP20P90)                             0.0000 &   0.0761 f
+  U150/Z (DEL050D1BWP20P90)                             0.0596 &   0.1356 f
+  n92 (net)                                     1
+  v_reg_5_/D (DFCNQD2BWP16P90)                          0.0000 &   0.1356 f
+  data arrival time                                                0.1356
+
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0069     0.0069
+  v_reg_5_/CP (DFCNQD2BWP16P90)                                    0.0069 r
+  clock reconvergence pessimism                         0.0000     0.0069
+  clock uncertainty                                     0.1000     0.1069
+  library hold time                                     0.0106     0.1175
+  data required time                                               0.1175
+  ------------------------------------------------------------------------------
+  data required time                                               0.1175
+  data arrival time                                               -0.1356
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      0.0181
+
+
+  Startpoint: u_reg_8_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_reg_8_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: min
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0051     0.0051
+  u_reg_8_/CP (DFCNQD2BWP16P90)                         0.0000     0.0051 r
+  u_reg_8_/Q (DFCNQD2BWP16P90)                          0.0524 &   0.0575 f
+  u[8] (net)                                    2
+  U79/B1 (AO22D1BWP16P90)                               0.0001 &   0.0575 f
+  U79/Z (AO22D1BWP16P90)                                0.0169 &   0.0745 f
+  n10 (net)                                     1
+  U141/I (DEL050D1BWP20P90)                             0.0000 &   0.0745 f
+  U141/Z (DEL050D1BWP20P90)                             0.0595 &   0.1340 f
+  n83 (net)                                     1
+  u_reg_8_/D (DFCNQD2BWP16P90)                          0.0000 &   0.1340 f
+  data arrival time                                                0.1340
+
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0052     0.0052
+  u_reg_8_/CP (DFCNQD2BWP16P90)                                    0.0052 r
+  clock reconvergence pessimism                         0.0000     0.0052
+  clock uncertainty                                     0.1000     0.1052
+  library hold time                                     0.0106     0.1157
+  data required time                                               0.1157
+  ------------------------------------------------------------------------------
+  data required time                                               0.1157
+  data arrival time                                               -0.1340
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      0.0183
+
+
+  Startpoint: v_reg_7_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: v_reg_7_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: min
+
+  Point                                      Fanout       Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0071     0.0071
+  v_reg_7_/CP (DFCNQD2BWP16P90)                         0.0000     0.0071 r
+  v_reg_7_/Q (DFCNQD2BWP16P90)                          0.0525 &   0.0596 f
+  v[7] (net)                                    2
+  U80/B1 (AO22D1BWP16P90)                               0.0001 &   0.0596 f
+  U80/Z (AO22D1BWP16P90)                                0.0169 &   0.0766 f
+  n21 (net)                                     1
+  U152/I (DEL050D1BWP20P90)                             0.0000 &   0.0766 f
+  U152/Z (DEL050D1BWP20P90)                             0.0595 &   0.1360 f
+  n94 (net)                                     1
+  v_reg_7_/D (DFCNQD2BWP16P90)                          0.0000 &   0.1361 f
+  data arrival time                                                0.1361
+
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (propagated)                      0.0071     0.0071
+  v_reg_7_/CP (DFCNQD2BWP16P90)                                    0.0071 r
+  clock reconvergence pessimism                         0.0000     0.0071
+  clock uncertainty                                     0.1000     0.1071
+  library hold time                                     0.0106     0.1178
+  data required time                                               0.1178
+  ------------------------------------------------------------------------------
+  data required time                                               0.1178
+  data arrival time                                               -0.1361
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      0.0183
+
+Warning: report_timing has satisfied the max_paths criteria. There are 40 further endpoints which have paths of interest with slack less than 1000.0000 that were not considered when generating this report. (UITE-502)
+
+1

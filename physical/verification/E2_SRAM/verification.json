@@ -1,0 +1,23 @@
+{
+  "rtl_and_mapped_netlist_cosimulation": {
+    "stored_and_recovered_slots": 4,
+    "message_lengths": [
+      0,
+      22,
+      18,
+      256
+    ],
+    "bytes_per_slot": 288,
+    "tampered_slot_rejected": 1,
+    "other_slots_still_decrypt": 3,
+    "forward_rtl_calls": 59136,
+    "inverse_rtl_calls": 50176
+  },
+  "sram_signal_connectivity": "Found no problems or warnings.",
+  "power_connectivity_findings": 19,
+  "innovus_drc_markers_reported": 1000,
+  "innovus_drc_report_limit": 1000,
+  "post_route_setup_wns_ns": 7.415,
+  "post_route_hold_wns_ns": 0.029,
+  "clock_period_ns": 10
+}
