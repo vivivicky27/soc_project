@@ -20,9 +20,12 @@ if {[info exists env(BUTTERFLY_TOP)]} {
 }
 set sources [list $project_dir/rtl/${top}.sv]
 set macro_libs {}
-if {$top eq "butterfly_sram_top"} {
+if {$top in {butterfly_sram_top ntt_accelerator}} {
     lappend sources $project_dir/rtl/butterfly_e2_hy3281.sv $project_dir/rtl/ciphertext_store.sv
     lappend macro_libs /ip/tsmc/tsmc16adfp/sram/NLDM/N16ADFP_SRAM_tt0p8v0p8v25c_100a.db
+}
+if {$top eq "ntt_accelerator"} {
+    lappend sources $project_dir/rtl/ntt_engine.sv
 }
 set_app_var link_library [concat * $target_library $macro_libs]
 if {![analyze -format sverilog $sources]} {exit 1}

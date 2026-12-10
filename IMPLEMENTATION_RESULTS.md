@@ -4,6 +4,44 @@ The [final physical verification package](physical/verification/) records the
 latest ECS03 results for Messenger and E0–E2. All four passed module-level
 Calibre DRC, BOX LVS and post-route setup and hold at 100 MHz.
 
+## Full 256-point NTT/INTT accelerator
+
+The `ntt_accelerator` top schedules all seven transform stages and inverse
+normalization with one bidirectional E2. Its 128 packed coefficient words
+share the single SRAM macro with the four ciphertext slots.
+
+| Measurement | Result |
+|---|---:|
+| Forward NTT start-to-done cycles | 4,480 |
+| Inverse NTT start-to-done cycles | 5,504 |
+| Synthesized standard-cell area | 1,831.766 µm² |
+| SRAM macro area | 4,541.375 µm² |
+| Synthesized total cell area | 6,373.141 µm² |
+
+RTL and synthesized-netlist VCS simulations passed eight 256-coefficient
+reference transforms, a same-buffer round trip and shared SRAM checks. The
+same regression passed on the final routed netlist after the two-buffer hold
+repair. The cycle counts exclude host transfers. Gate-level simulations used
+the standard-cell and SRAM functional models with timing checks disabled.
+
+| Final physical check | Result |
+|---|---:|
+| Setup / hold WNS at 100 MHz, propagated clock, TT | +5.800 / 0.000 ns |
+| Setup / hold violating paths | 0 / 0 |
+| Innovus DRC / signal / power connectivity findings | 0 / 0 / 0 |
+| Calibre chip / module DRC findings | 0 of 2,299 / 0 of 2,120 checks |
+| Calibre antenna DRC findings | 0 of 48 checks |
+| Calibre chip / module BOX LVS | Correct / Correct |
+| Calibre chip / module ERC findings | 0 / 0 |
+
+The [verification summary and checksums](physical/verification/NTT_ACCELERATOR_AP/)
+identify the final signoff release.
+The minimum reported hold margin is 0.000 ns. The DEF, merged GDS,
+PG netlist and Calibre reports are in
+`build/signoff_ntt_accelerator/hold_final`. The final timing reports are in
+`build/ntt_ap_timing/hold_eco_refill` and the final routed VCS regression
+is in `build/sim_hold_refill_ntt_accelerator`.
+
 ## Final E0, E1 and E2 comparison
 
 The comparison uses the final routed layouts for the forward Butterfly from the

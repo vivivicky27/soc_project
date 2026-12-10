@@ -72,6 +72,39 @@ route-sram: synth-sram
 	cd build/physical_sram && BUTTERFLY_SRAM=1 BUTTERFLY_FLOORPLAN_PLACE=1 BUTTERFLY_NETLIST=../synth_sram/netlist/butterfly_sram_top_mapped.v innovus -stylus -no_gui -batch -files ../../physical/run.tcl -log innovus
 	test -s build/physical_sram/routed.gds
 
+NTT_ACCELERATOR_RTL := rtl/ntt_accelerator.sv rtl/ntt_engine.sv rtl/butterfly_e2_hy3281.sv rtl/ciphertext_store.sv
+NTT_ACCELERATOR_VECTORS := build/ntt_accelerator_vectors.txt
+
+.PHONY: sim-ntt-accelerator synth-ntt-accelerator sim-gate-ntt-accelerator route-ntt-accelerator
+$(NTT_ACCELERATOR_VECTORS): software/gen_ntt_accelerator_vectors.py software/ntt.py
+	mkdir -p build
+	$(PYTHON) $< $@
+
+sim-ntt-accelerator: $(NTT_ACCELERATOR_VECTORS)
+	mkdir -p build/sim_ntt_accelerator
+	cd build/sim_ntt_accelerator && vcs -full64 -sverilog +notimingcheck -top tb_ntt_accelerator \
+		$(addprefix ../../,$(NTT_ACCELERATOR_RTL)) ../../tb/tb_ntt_accelerator.sv "$(SRAM_VERILOG)" -o simv -l compile.log
+	cd build/sim_ntt_accelerator && ./simv +VECTORS=../ntt_accelerator_vectors.txt -l simulation.log
+
+synth-ntt-accelerator:
+	mkdir -p build/synth_ntt_accelerator
+	cd build/synth_ntt_accelerator && BUTTERFLY_TOP=ntt_accelerator $(DC_SHELL) -f ../../synth/run.tcl -output_log_file synthesis.log
+	test -s build/synth_ntt_accelerator/netlist/ntt_accelerator_mapped.v
+
+sim-gate-ntt-accelerator: synth-ntt-accelerator $(NTT_ACCELERATOR_VECTORS)
+	mkdir -p build/sim_gate_ntt_accelerator
+	cd build/sim_gate_ntt_accelerator && vcs -full64 -sverilog -timescale=1ns/1ps +notimingcheck -top tb_ntt_accelerator \
+		../synth_ntt_accelerator/netlist/ntt_accelerator_mapped.v ../../tb/tb_ntt_accelerator.sv \
+		"$(CELL_VERILOG)" "$(SRAM_VERILOG)" -o simv -l compile.log
+	cd build/sim_gate_ntt_accelerator && ./simv +VECTORS=../ntt_accelerator_vectors.txt -l simulation.log
+
+route-ntt-accelerator: synth-ntt-accelerator
+	mkdir -p build/physical_ntt_accelerator
+	cd build/physical_ntt_accelerator && BUTTERFLY_SRAM=1 BUTTERFLY_FLOORPLAN_PLACE=1 \
+		BUTTERFLY_NETLIST=../synth_ntt_accelerator/netlist/ntt_accelerator_mapped.v \
+		innovus -stylus -no_gui -batch -files ../../physical/run.tcl -log innovus
+	test -s build/physical_ntt_accelerator/routed.gds
+
 synth-hy3281:
 	for variant in e0 e1 e2; do \
 	    mkdir -p build/synth_$$variant && \

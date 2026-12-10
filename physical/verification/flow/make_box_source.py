@@ -16,18 +16,20 @@ match = re.search(rf'^\.SUBCKT {top_name}\b.*?^\.ENDS[^\n]*', cdl, re.I | re.M |
 if not match:
     raise ValueError('Missing top subcircuit')
 top = match.group()
-if re.search(r'\b(?:VPP|VBB)\s*=', top, re.I):
+continuation = re.compile(r'\r?\n[ \t]*\+[ \t]*')
+joined_top = continuation.sub(' ', top)
+if re.search(r'\b(?:VPP|VBB)\s*=', joined_top, re.I):
     raise ValueError('VPP/VBB are connected in the top netlist')
-if re.search(r'^X(?![^\n]*\$PINS)', top, re.M):
+if re.search(r'^X(?![^\n]*\$PINS)', joined_top, re.M):
     raise ValueError('Only named instance pin bindings are supported')
-used_cells = set(re.findall(r'^X\S+\s+(\S+)\s+\$PINS', top, re.M))
+used_cells = set(re.findall(r'^X\S+\s+(\S+)\s+\$PINS', joined_top, re.M))
 if used_cells != set(cells):
     raise ValueError(f'BOX cell list differs from instantiated types: {used_cells ^ set(cells)}')
 
 definitions = {}
 for include in includes:
     library = Path(include).read_text()
-    library = re.sub(r'\r?\n[ \t]*\+[ \t]*', ' ', library)
+    library = continuation.sub(' ', library)
     for cell, pins in re.findall(r'^\.SUBCKT[ \t]+(\S+)[ \t]+([^\r\n]+)', library, re.I | re.M):
         if cell in used_cells:
             if cell in definitions:

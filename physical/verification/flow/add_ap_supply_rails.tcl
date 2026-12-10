@@ -29,7 +29,8 @@ proc add_ap_supply_rails {} {
             }
             edit_trim_routes -nets {VDD VSS} -layers {M10 M11}
         }
-        butterfly_sram_top {
+        butterfly_sram_top -
+        ntt_accelerator {
             # Strap M10 outside the SRAM macro and connect it to the M5 grid.
             set_db generate_special_via_respect_stdcell_geometry true
             set_db generate_special_via_enable_check_drc true

@@ -9,7 +9,7 @@ pdk=/ip/tsmc/tsmc16adfp
 library=$pdk/stdcell/SPICE/N16ADFP_StdCell_100b.spi
 library_options=(-s "$library" -lsr "$library")
 lvs_rules=$pdk/tech/LVS/N16ADFP_LVS_Calibre/MAIN_DECK/CCI_FLOW
-if [[ $top == butterfly_sram_top ]]; then
+if [[ $top == butterfly_sram_top || $top == ntt_accelerator ]]; then
     library=$pdk/sram/SPICE/N16ADFP_SRAM_100a.spi
     library_options+=(-s "$library" -lsr "$library")
 fi
@@ -19,7 +19,11 @@ v2lvs -v "$verilog" "${library_options[@]}" -s0 VSS -s1 VDD -o full_source.cdl >
 head=$(awk '/^tvf::VERBATIM \{/ {print NR; exit}' "$base")
 {
   head -n "$head" "$base"
-  awk '/^X.* \$PINS/ {print "LVS BOX \"" $2 "\""}' full_source.cdl | sort -u
+  awk '
+    /^X/ {cell = $2}
+    /^[^X+]/ {cell = ""}
+    cell != "" && /\$PINS/ {print "LVS BOX \"" cell "\""; cell = ""}
+  ' full_source.cdl | sort -u
   tail -n "+$((head+1))" "$base" | sed \
     -e '/^LVS BOX /d' \
     -e "s/\"\(ntt_butterfly\|lvs_top\)\"/\"$top\"/g" \

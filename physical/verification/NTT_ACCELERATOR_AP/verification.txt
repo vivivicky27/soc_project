@@ -1,0 +1,31 @@
+NTT accelerator final physical verification
+
+Design: ntt_accelerator, single TSMC 16 nm 512 x 45 SRAM
+Course-host physical release: build/ntt_ap_timing/hold_eco_refill
+Clock: 10 ns, propagated, TT, worst-RC Quantus extraction
+
+Physical implementation
+- Uses the existing SRAM floorplan and macro position.
+- Corrected 866 side endcaps and two left corners, and aligned the die height to 163.008 um.
+- Added the six connected VDD/VSS AP rails from the established SRAM layout recipe.
+- Repaired the short n907 feedback path with two delay buffers and locally restored filler cells.
+
+Final verification
+- Calibre chip DRC: 0 results across 2,299 checks.
+- Calibre module DRC: 0 results across 2,120 checks.
+- Dedicated Calibre antenna DRC: 0 results across 48 checks on chip.gds.
+- Calibre BOX LVS: CORRECT and zero ERC findings for both GDS streams. Each matched 146 ports, 4,377 nets, and 19,143 physical-inclusive instances.
+- Innovus placement, DRC, regular signal connectivity, and VDD/VSS/VDDM connectivity including wells passed without findings.
+- Propagated-clock setup WNS +5.800 ns and hold WNS 0.000 ns at report precision. Both report zero violating paths. Max capacitance and transition checks also report zero violations.
+
+Functional regression
+- The final routed netlist passed eight Python reference transforms, a
+  same-buffer forward/inverse round trip, and shared SRAM checks in VCS.
+- From start to done, NTT took 4,480 cycles and INTT took 5,504 cycles.
+  Host transfers are excluded.
+
+Course-host files under build/signoff_ntt_accelerator/hold_final
+- chip.gds and module.gds are the filled output layouts used for Calibre.
+- routed_ap.def, routed.v and filled_cells_pg.v refer to the exact verified hold repair outputs.
+- chip/DRC.rep, module/DRC.rep, antenna/DRC.rep, box_chip/lvs.rep and box_module/lvs.rep contain final reports.
+- artifacts.sha256 records checksums of the layout and netlist inputs.

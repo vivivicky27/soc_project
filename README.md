@@ -202,6 +202,47 @@ The [routed SRAM delivery](physical/verification/E2_SRAM/) contains the DEF,
 netlists, timing reports and verification summary. `ECS03_GDS.txt` records
 the GDS location and SHA-256 checksum.
 
+### 256-point NTT/INTT accelerator
+
+`ntt_accelerator` runs a full 256-coefficient ML-KEM transform after one
+start command. A controller schedules the seven stages, reads rotation
+factors from a ROM, and sends each butterfly operation to the existing
+bidirectional E2. For INTT, it also uses E2 to multiply every coefficient by
+`3303` modulo 3329.
+
+The existing 512 × 45 single-port SRAM holds four ciphertext records and one
+polynomial. Each ciphertext slot uses words 0–71. Its words 96–127 hold
+coefficient pairs in the low 24 bits. The controller reads two packed words,
+issues two butterfly requests on successive cycles, then writes both
+result words back.
+
+1. With `coef_ready` high, issue one `coef_req` per word. Load all 128 words
+   before starting. Word `i` holds coefficient `2*i` in bits 11–0 and
+   coefficient `2*i+1` in bits 23–12.
+2. Set `ntt_inverse` to zero for NTT or one for INTT and pulse `ntt_start`
+   for one cycle while idle. The engine owns the SRAM while `ntt_busy` is high.
+3. Wait for the one-cycle `ntt_done` pulse and read the 128 result words. A
+   coefficient transfer accepted at a rising edge produces `coef_rsp`
+   after that edge, with `coef_rdata` for reads. An out-of-range write
+   returns `coef_error` and preserves the destination word.
+
+The ciphertext interface retains its existing response timing. A ciphertext
+request during a transform, on its start edge, or concurrent with an accepted
+coefficient transfer returns `mem_error`. Load all coefficient words again
+after a reset or an interrupted transform.
+
+```sh
+make sim-ntt-accelerator       # RTL with the course SRAM model
+make sim-gate-ntt-accelerator  # synthesized standard-cell netlist
+make route-ntt-accelerator     # Innovus with the SRAM hard macro
+```
+
+The VCS testbench checks eight independent Python reference transforms,
+a forward/inverse round trip, and shared SRAM behavior. It measures **4,480
+cycles for NTT** and **5,504 for INTT** from the accepted start edge to the
+done edge. At 100 MHz these are 44.80 µs and 55.04 µs, excluding host
+coefficient transfers.
+
 Synthesis reports are under `build/synth_e{0,1,2}/reports/`. The Innovus
 targets use the same SDC and floorplan for all three variants. Each physical
 build directory holds its routed database, DEF, netlist, GDS, setup and hold
