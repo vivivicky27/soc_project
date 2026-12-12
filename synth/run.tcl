@@ -20,15 +20,30 @@ if {[info exists env(BUTTERFLY_TOP)]} {
 }
 set sources [list $project_dir/rtl/${top}.sv]
 set macro_libs {}
-if {$top eq "butterfly_sram_top"} {
+if {$top in {butterfly_sram_top ntt_accelerator message_crypto_top crypto_soc_top}} {
     lappend sources $project_dir/rtl/butterfly_e2_hy3281.sv $project_dir/rtl/ciphertext_store.sv
     lappend macro_libs /ip/tsmc/tsmc16adfp/sram/NLDM/N16ADFP_SRAM_tt0p8v0p8v25c_100a.db
+}
+if {$top in {ntt_accelerator message_crypto_top crypto_soc_top}} {
+    lappend sources $project_dir/rtl/ntt_engine.sv
+}
+if {$top in {message_crypto_top crypto_soc_top}} {
+    lappend sources $project_dir/rtl/ntt_accelerator.sv \
+        $project_dir/rtl/aes256_block.sv $project_dir/rtl/aes_gcm_encrypt.sv
+}
+if {$top eq "crypto_soc_top"} {
+    lappend sources $project_dir/rtl/crypto_mmio.sv $project_dir/rtl/message_crypto_top.sv
+    if {![analyze -format verilog $project_dir/rtl/picorv32.v]} {exit 1}
 }
 set_app_var link_library [concat * $target_library $macro_libs]
 if {![analyze -format sverilog $sources]} {exit 1}
 if {[elaborate $top] == ""} {exit 1}
 current_design $top
 if {![link]} {exit 1}
+if {$top eq "crypto_soc_top"} {
+    # Keep the two constant aligned-address ports on independent driven nets.
+    set_fix_multiple_port_nets -all -buffer_constants
+}
 if {[llength $macro_libs]} {
     set sram [get_cells -hierarchical -filter {ref_name == TS1N16ADFPCLLLVTA512X45M4SWSHOD}]
     if {[sizeof_collection $sram] != 1} {error "Expected one linked SRAM macro"}
@@ -41,10 +56,13 @@ redirect reports/check_design_before.rpt {check_design}
 if {![compile]} {exit 1}
 # Flatten arithmetic helper modules, removing unused quotient/helper ports.
 ungroup -all -flatten
-# Repair short register-feedback paths while keeping the same constraints.
-redirect reports/qor_before_hold_fix.rpt {report_qor}
-set_fix_hold [get_clocks clk]
-if {![compile -incremental_mapping -only_hold_time]} {exit 1}
+# Repair short feedback paths when mapping is also used for pre-route hold
+# optimization. Larger designs can defer hold repair to the routed clock tree.
+if {![info exists env(BUTTERFLY_DEFER_HOLD_FIX)]} {
+    redirect reports/qor_before_hold_fix.rpt {report_qor}
+    set_fix_hold [get_clocks clk]
+    if {![compile -incremental_mapping -only_hold_time]} {exit 1}
+}
 change_names -rules verilog -hierarchy
 
 redirect reports/check_design.rpt {check_design}

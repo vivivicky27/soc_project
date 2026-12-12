@@ -202,6 +202,79 @@ The [routed SRAM delivery](physical/verification/E2_SRAM/) contains the DEF,
 netlists, timing reports and verification summary. `ECS03_GDS.txt` records
 the GDS location and SHA-256 checksum.
 
+### 256-point NTT/INTT accelerator
+
+`ntt_accelerator` runs a full 256-coefficient ML-KEM transform after one
+start command. A controller schedules the seven stages, reads rotation
+factors from a ROM, and sends each butterfly operation to the existing
+bidirectional E2. For INTT, it also uses E2 to multiply every coefficient by
+`3303` modulo 3329.
+
+The existing 512 × 45 single-port SRAM holds four ciphertext records and one
+polynomial. Each ciphertext slot uses words 0–71. Its words 96–127 hold
+coefficient pairs in the low 24 bits. The controller reads two packed words,
+issues two butterfly requests on successive cycles, then writes both
+result words back.
+
+1. With `coef_ready` high, issue one `coef_req` per word. Load all 128 words
+   before starting. Word `i` holds coefficient `2*i` in bits 11–0 and
+   coefficient `2*i+1` in bits 23–12.
+2. Set `ntt_inverse` to zero for NTT or one for INTT and pulse `ntt_start`
+   for one cycle while idle. The engine owns the SRAM while `ntt_busy` is high.
+3. Wait for the one-cycle `ntt_done` pulse and read the 128 result words. A
+   coefficient transfer accepted at a rising edge produces `coef_rsp`
+   after that edge, with `coef_rdata` for reads. An out-of-range write
+   returns `coef_error` and preserves the destination word.
+
+The ciphertext interface retains its existing response timing. A ciphertext
+request during a transform, on its start edge, or concurrent with an accepted
+coefficient transfer returns `mem_error`. Load all coefficient words again
+after a reset or an interrupted transform.
+
+```sh
+make sim-ntt-accelerator       # RTL with the course SRAM model
+make sim-gate-ntt-accelerator  # synthesized standard-cell netlist
+make route-ntt-accelerator     # Innovus with the SRAM hard macro
+```
+
+The VCS testbench checks eight independent Python reference transforms,
+a forward/inverse round trip, and shared SRAM behavior. It measures **4,480
+cycles for NTT** and **5,504 for INTT** from the accepted start edge to the
+done edge. At 100 MHz these are 44.80 µs and 55.04 µs, excluding host
+coefficient transfers.
+
+### AES-256-GCM message encryption
+
+`message_crypto_top` combines the NTT accelerator, four ciphertext slots,
+an iterative AES-256 engine, and a GHASH multiplier. It encrypts 0–256
+plaintext bytes and writes the authenticated record to the existing SRAM.
+The host provides the AES key and nonce. The demo derives the AES key
+through ML-KEM and HKDF.
+
+1. With `enc_cfg_ready` high, write eight key words to indices 0–7 and
+   three nonce words to indices 8–10, most significant word first.
+   Reload nonce words for each operation and use each nonce once per key.
+2. With NTT and encryption idle, set `enc_slot` and `enc_length` and
+   pulse `enc_start`. Send each plaintext word with `enc_data_valid` when
+   `enc_data_ready` is high. The first byte is in bits 31–24. The controller
+   ignores unused bytes in the final word.
+3. After `enc_done` with `enc_error` low, read the record through `mem_*`.
+   Each 288-byte record starts with the four-byte little-endian length
+   of ciphertext plus tag, then the 12-byte nonce, ciphertext, 16-byte
+   tag, and zero padding. The AAD is the demo string and one slot byte.
+
+Incoming ciphertext slot requests return `mem_error` during encryption.
+Coefficient transfers wait for `coef_ready`. The top accepts NTT starts
+while encryption is idle. A valid encryption start takes priority when
+both start signals arrive on the same edge.
+
+```sh
+make sim-aes-gcm              # Known answers and streamed core vectors
+make sim-message-crypto       # Full records with the course SRAM model
+make sim-gate-message-crypto  # Standard-cell netlist with the SRAM model
+make route-message-crypto     # Initial Innovus layout and timing
+```
+
 Synthesis reports are under `build/synth_e{0,1,2}/reports/`. The Innovus
 targets use the same SDC and floorplan for all three variants. Each physical
 build directory holds its routed database, DEF, netlist, GDS, setup and hold
@@ -218,3 +291,57 @@ E0/E2 runs used one Innovus worker, single-threaded compression
 `make route-e1-recovery-hy3281` runs E1's low-memory placement fallback and
 uses `build/physical_e1_recovery/`. Pass that directory to the signoff script
 for the recovery layout.
+
+## PicoRV32 加密 SoC
+
+`crypto_soc_top` 将实验用 PicoRV32 与 `message_crypto_top` 接在同一个
+100 MHz 时钟域。CPU 使用 RV32I，从 `0x0000_0000` 取第一条指令。
+AES-GCM 的四个密文槽和 NTT 系数共用一颗 `512 × 45` SRAM。
+启动程序、栈及普通数据由外部内存提供。测试平台用 64 KiB RAM 模拟外部内存，
+并用 `0x8000_0000` 邮箱接收测试结果。
+
+外部目标在 `ext_mem_valid && ext_mem_ready` 的上升沿完成传输。等待期间
+SoC 保持地址、指令标志和写选通稳定，写入时也保持数据稳定。
+`ext_mem_wstrb` 的四位各选通一个小端字节，为零时表示读。
+外部目标在完成读传输的同一拍提供 `ext_mem_rdata`。
+系统在时钟域内释放低有效复位 `rst_n`。
+
+### 加速器寄存器
+
+下表偏移以 `0x4000_0000` 为基地址，软件使用 32 位访问。保留偏移、
+部分字节写入及被拒绝的命令均完成本次总线事务并置位状态寄存器的 bit 6，
+失败的读取返回零。
+
+| 偏移 | 访问 | 用途 |
+|---|---|---|
+| `0x000` | R/W1C | bit 0 AES 忙，bit 1 AES 完成，bit 2 AES 失败，bit 3 AES 可收数据，bit 4 NTT 忙，bit 5 NTT 完成，bit 6 MMIO 错误。向 bit 1、2、5、6 写一清除对应标志。 |
+| `0x004` | W | 启动 AES-GCM。`[10:9]` 为槽号，`[8:0]` 为长度（0–256 字节），其余位写零。 |
+| `0x008` | W | 写入明文，首字节在 `[31:24]`。当加密操作仍需要输入时，写入会等待 AES 就绪。 |
+| `0x00c` | W | 写 `0` 启动正向 NTT，写 `1` 启动 INTT。 |
+| `0x040`–`0x068` | W | 依次写入 8 个密钥字、3 个 nonce 字，均按最高有效字优先。 |
+| `0x200`–`0x3fc` | R/W | 128 个 NTT 系数字。每字按 `[11:0]`、`[23:12]` 存放两个系数，`[31:24]` 写零。 |
+| `0x800 + 0x200 × 槽号 + 4 × 字号` | R/W | 4 个密文记录槽，每槽字 `0`–`71`。从字 `0` 开始顺序写满后才可读。 |
+
+两个引擎均空闲时可启动一个操作。加速器忙时，系数和密文窗口访问会返回 MMIO
+错误。启动操作清除对应完成标志，AES 启动也清除旧错误标志。每次加密需重写
+三个 nonce 字，并为同一密钥使用唯一 nonce。复位后软件须重写加密配置和系数，
+并重新生成或写入密文记录。
+
+```sh
+make sim-crypto-soc
+make synth-crypto-soc
+make sim-gate-crypto-soc
+make route-crypto-soc
+make sim-routed-crypto-soc
+make signoff-crypto-soc
+```
+
+固件由 RV32I 交叉编译器生成，可用 `RISCV_PREFIX` 指定工具链前缀。
+门级和布线后功能仿真使用同一固件以及课程标准单元和 SRAM 模型。
+仿真输出在 `build/sim_crypto_soc`、`build/sim_gate_crypto_soc` 和
+`build/sim_routed_crypto_soc`，综合和布线输出分别在 `build/synth_crypto_soc`
+和 `build/physical_crypto_soc`。Calibre 流程把填充后的版图和验证报告写入
+`build/signoff_crypto_soc`。重跑时用 `CRYPTO_SOC_SIGNOFF_DIR` 指定新的输出目录。
+现有填充版图可直接交给 `physical/verification/flow/signoff_crypto_soc.py --filled`
+核验。门级复现时用 `CRYPTO_SOC_ROUTED` 指向该版图导出的 `filled_cells.v`，并用
+`CRYPTO_SOC_SIM_ROUTED_DIR` 指定仿真输出目录。
