@@ -1,0 +1,12 @@
+{
+  "input_message": "Subject: Crypto SoC check\n\nThis is one end-to-end test message.",
+  "recovered_message": "Subject: Crypto SoC check\n\nThis is one end-to-end test message.",
+  "plaintext_bytes": 63,
+  "sram_slot": 1,
+  "sram_words_read": 72,
+  "nonce_hex": "a613d6e897af4afed9cf706b",
+  "ciphertext_hex": "2e56867eab8c827cd7efee55b9fddeaa663c39379b670b58138d8abd1747668fd89e67cf2c31ef6305675f9cdae795878ddde62ec1c5e5fdfe18fc5bce3ca9",
+  "tag_hex": "585b3f2a42f080fe141470adc287e3ab",
+  "authenticated_decryption": true,
+  "altered_tag_rejected": true
+}

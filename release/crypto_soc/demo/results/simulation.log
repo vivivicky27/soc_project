@@ -1,0 +1,12 @@
+Command: /tmp/full-project-release.UDPONK/build/soc-one-message-qpxw6n5y/simv +FIRMWARE=firmware.hex +AES_RECORD=sram_words.hex -l simulation.log
+Chronologic VCS simulator copyright 1991-2026
+Contains Synopsys proprietary information.
+Compiler version Y-2026.03_Full64; Runtime version Y-2026.03_Full64;  Dec 12 17:49 2026
+Boot 1 passed after 5380 cycles, 666 instruction fetches, 16 data reads, 72 word, 1 halfword and 1 byte writes, 2648 stall cycles
+CRYPTO_SOC_PASS
+$finish called from file "/tmp/full-project-release.UDPONK/tb/tb_crypto_soc_top.sv", line 149.
+$finish at simulation time             53935000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 53935000 ps
+CPU Time:      0.610 seconds;       Data structure size:   4.1Mb
+Sat Dec 12 17:49:49 2026

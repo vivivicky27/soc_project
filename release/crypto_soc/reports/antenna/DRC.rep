@@ -1,0 +1,132 @@
+
+
+==================================================================================
+=== CALIBRE::DRC-H SUMMARY REPORT
+===
+Execution Date/Time:       Thu Dec 10 22:03:45 2026
+Calibre Version:           v2026.1_35.25    Mon Mar 2 15:41:59 PST 2026
+Rule File Pathname:        antenna.svrf
+Rule File Title:           
+Layout System:             GDS
+Layout Path(s):            ../chip.gds
+Layout Primary Cell:       crypto_soc_top
+Current Directory:         /home/yj3494/soc/full_project/build/signoff_crypto_soc_refill/antenna
+User Name:                 yj3494
+Maximum Results/RuleCheck: ALL
+Maximum Result Vertices:   4096
+DRC Results Database:      DRC_RES.db (ASCII)
+Layout Depth:              ALL
+Text Depth:                PRIMARY
+Summary Report File:       DRC.rep (REPLACE)
+Geometry Flagging:         ACUTE = NO  SKEW = NO  ANGLED = NO  OFFGRID = NO
+                           NONSIMPLE POLYGON = NO  NONSIMPLE PATH = NO
+Excluded Cells:           
+CheckText Mapping:         ALL TEXT
+Layers:                    MEMORY-BASED
+Keep Empty Checks:         NO
+----------------------------------------------------------------------------------
+--- RUNTIME WARNINGS
+---
+----------------------------------------------------------------------------------
+--- ORIGINAL LAYER STATISTICS
+---
+LAYER NWii ........ TOTAL Original Geometry Count = 244    (62701)
+LAYER CPOi ........ TOTAL Original Geometry Count = 34581  (161715)
+LAYER POi ......... TOTAL Original Geometry Count = 2561   (535864)
+LAYER BM0_OD1i .... TOTAL Original Geometry Count = 12     (4452)
+LAYER BM0_OD2i .... TOTAL Original Geometry Count = 5592   (1190694)
+LAYER M0_ODi ...... TOTAL Original Geometry Count = 3728   (797466)
+LAYER CMD ......... TOTAL Original Geometry Count = 983    (218793)
+LAYER M1ii ........ TOTAL Original Geometry Count = 95205  (476858)
+LAYER BVIA0i ...... TOTAL Original Geometry Count = 12     (4452)
+LAYER VIA0ii ...... TOTAL Original Geometry Count = 12     (4452)
+LAYER VIA1i ....... TOTAL Original Geometry Count = 96300  (199113)
+LAYER VIA2i ....... TOTAL Original Geometry Count = 148251 (148251)
+LAYER VIA3i ....... TOTAL Original Geometry Count = 63378  (63378)
+LAYER VIA4i ....... TOTAL Original Geometry Count = 24155  (24155)
+LAYER VIA5i ....... TOTAL Original Geometry Count = 7127   (7127)
+LAYER VIA6i ....... TOTAL Original Geometry Count = 500    (500)
+LAYER VIA7i ....... TOTAL Original Geometry Count = 192    (192)
+LAYER VIA8i ....... TOTAL Original Geometry Count = 224    (224)
+LAYER VIA9i ....... TOTAL Original Geometry Count = 16     (16)
+LAYER VIA10i ...... TOTAL Original Geometry Count = 16     (16)
+LAYER ODi ......... TOTAL Original Geometry Count = 888    (147648)
+LAYER NPi ......... TOTAL Original Geometry Count = 1788   (64245)
+LAYER PPi ......... TOTAL Original Geometry Count = 1788   (64245)
+LAYER SRDPO ....... TOTAL Original Geometry Count = 246393 (246393)
+LAYER M0_POi ...... TOTAL Original Geometry Count = 620    (126376)
+LAYER OD18i ....... TOTAL Original Geometry Count = 0      (0)
+LAYER PODE_GATE ... TOTAL Original Geometry Count = 1782   (297522)
+LAYER M2 .......... TOTAL Original Geometry Count = 449146 (502257)
+LAYER M3 .......... TOTAL Original Geometry Count = 331369 (331369)
+LAYER M4 .......... TOTAL Original Geometry Count = 118820 (118820)
+LAYER M5 .......... TOTAL Original Geometry Count = 43741  (43741)
+LAYER M6 .......... TOTAL Original Geometry Count = 13187  (13187)
+LAYER M7 .......... TOTAL Original Geometry Count = 395    (395)
+LAYER M8 .......... TOTAL Original Geometry Count = 32     (32)
+LAYER M9 .......... TOTAL Original Geometry Count = 32     (32)
+LAYER M10 ......... TOTAL Original Geometry Count = 36     (36)
+LAYER M11 ......... TOTAL Original Geometry Count = 40     (40)
+LAYER RVi ......... TOTAL Original Geometry Count = 16     (16)
+LAYER APi ......... TOTAL Original Geometry Count = 24     (24)
+LAYER RH_TN ....... TOTAL Original Geometry Count = 0      (0)
+LAYER CBi ......... TOTAL Original Geometry Count = 0      (0)
+----------------------------------------------------------------------------------
+--- RULECHECK RESULTS STATISTICS
+---
+RULECHECK A.R.1:POLY .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.2:POLY .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.3:M0_PO_M0_OD ........... TOTAL Result Count = 0 (0)
+RULECHECK A.R.4__A.R.7:VIA0 ........... TOTAL Result Count = 0 (0)
+RULECHECK A.R.6__A.R.6.1__A.R.8:M1 .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.4:VIA1 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.7:VIA1 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.9:VIA1 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.6__A.R.6.1__A.R.8:M2 .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.4:VIA2 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.7:VIA2 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.9:VIA2 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.6__A.R.6.1__A.R.8:M3 .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.4:VIA3 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.7:VIA3 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.9:VIA3 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.6__A.R.6.1__A.R.8:M4 .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.4:VIA4 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.7:VIA4 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.9:VIA4 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.6__A.R.6.1__A.R.8:M5 .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.4:VIA5 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.7:VIA5 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.9:VIA5 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.6__A.R.6.1__A.R.8:M6 .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.4:VIA6 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.7:VIA6 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.9:VIA6 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.6__A.R.6.1__A.R.8:M7 .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.4:VIA7 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.7:VIA7 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.9:VIA7 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.6__A.R.6.1__A.R.8:M8 .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.4:VIA8 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.7:VIA8 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.9:VIA8 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.6__A.R.6.1__A.R.8:M9 .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.4:VIA9 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.7:VIA9 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.9:VIA9 .................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.6__A.R.6.1__A.R.8:M10 ... TOTAL Result Count = 0 (0)
+RULECHECK A.R.4:VIA10 ................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.7:VIA10 ................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.9:VIA10 ................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.6__A.R.6.1:M11 .......... TOTAL Result Count = 0 (0)
+RULECHECK A.R.8.1:M11 ................. TOTAL Result Count = 0 (0)
+RULECHECK A.R.10__A.R.12:RV ........... TOTAL Result Count = 0 (0)
+RULECHECK A.R.11__A.R.13:AP ........... TOTAL Result Count = 0 (0)
+----------------------------------------------------------------------------------
+--- SUMMARY
+---
+TOTAL CPU Time:                  52
+TOTAL REAL Time:                 16
+TOTAL Original Layer Geometries: 1693186 (5856797)
+TOTAL DRC RuleChecks Executed:   48
+TOTAL DRC Results Generated:     0 (0)

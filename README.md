@@ -294,6 +294,8 @@ for the recovery layout.
 
 ## PicoRV32 加密 SoC
 
+[最终交付包与单封消息验证](release/crypto_soc/README.md)包含芯片及模块 GDS、匹配网表、签核报告和复现命令。
+
 `crypto_soc_top` 将实验用 PicoRV32 与 `message_crypto_top` 接在同一个
 100 MHz 时钟域。CPU 使用 RV32I，从 `0x0000_0000` 取第一条指令。
 AES-GCM 的四个密文槽和 NTT 系数共用一颗 `512 × 45` SRAM。

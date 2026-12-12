@@ -1,0 +1,12 @@
+Command: /home/yj3494/soc/full_project/build/sim_filled_crypto_soc_refill/./simv +FIRMWARE=/home/yj3494/soc/full_project/build/soc_firmware/firmware.hex -l simulation.log
+Chronologic VCS simulator copyright 1991-2026
+Contains Synopsys proprietary information.
+Compiler version Y-2026.03_Full64; Runtime version Y-2026.03_Full64;  Dec 10 22:00 2026
+Boot 1 passed after 297682 cycles, 41649 instruction fetches, 3519 data reads, 64 word, 1 halfword and 1 byte writes, 158321 stall cycles
+CRYPTO_SOC_PASS
+$finish called from file "/home/yj3494/soc/full_project/tb/tb_crypto_soc_top.sv", line 132.
+$finish at simulation time           2976955000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 2976955000 ps
+CPU Time:     11.680 seconds;       Data structure size:   4.1Mb
+Thu Dec 10 22:01:02 2026

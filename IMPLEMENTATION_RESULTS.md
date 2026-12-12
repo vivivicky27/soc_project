@@ -77,6 +77,8 @@ physical check at the course TT view.
 
 ## PicoRV32 crypto SoC
 
+The [final deliverables](release/crypto_soc/README.md) include the exact signed-off GDS, DEF, netlists, reports and a single-message post-route verification.
+
 `crypto_soc_top` integrates the lab's PicoRV32 RV32I core and the existing
 AES-GCM/NTT accelerator through memory-mapped registers. One TSMC 512 × 45
 SRAM serves both accelerators. The CPU boots at `0x0000_0000` through its

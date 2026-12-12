@@ -3,6 +3,8 @@
 module tb_crypto_soc_top;
     localparam int RAM_ADDR_BITS = 16;
     localparam int RAM_BYTES = 1 << RAM_ADDR_BITS;
+    localparam int AES_RECORD_BASE = 32'h0000_8000 / 4;
+    localparam int AES_RECORD_WORDS = 72;
     localparam logic [31:0] MAILBOX_ADDR = 32'h8000_0000;
     localparam logic [31:0] PASS_CODE = 32'h600d_600d;
 
@@ -25,6 +27,7 @@ module tb_crypto_soc_top;
     int unsigned boot_passes = 0;
     bit monitor_started;
     bit boot_twice;
+    string aes_record_path;
 
     always #5 clk = ~clk;
     crypto_soc_top dut (.*);
@@ -56,6 +59,8 @@ module tb_crypto_soc_top;
             $fatal(1, "Firmware image has no known reset instruction at address zero");
 
         boot_twice = $test$plusargs("BOOT_TWICE");
+        if ($value$plusargs("AES_RECORD=%s", aes_record_path) && aes_record_path == "")
+            $fatal(1, "AES_RECORD must name an output file");
         if ($value$plusargs("MAX_CYCLES=%d", max_cycles) && max_cycles == 0)
             $fatal(1, "MAX_CYCLES must be greater than zero");
 
@@ -128,6 +133,18 @@ module tb_crypto_soc_top;
                                  boot_passes + 1, cycles, instruction_fetches, data_reads,
                                  word_writes, halfword_writes, byte_writes, stalled_cycles);
                         if (!boot_twice || boot_passes != 0) begin
+                            if (aes_record_path != "") begin
+                                int record_file;
+                                record_file = $fopen(aes_record_path, "w");
+                                if (record_file == 0)
+                                    $fatal(1, "Cannot write AES record to %s", aes_record_path);
+                                for (int word = 0; word < AES_RECORD_WORDS; word++) begin
+                                    if ($isunknown(boot_ram[AES_RECORD_BASE + word]))
+                                        $fatal(1, "AES record word %0d was not written by firmware", word);
+                                    $fdisplay(record_file, "%08h", boot_ram[AES_RECORD_BASE + word]);
+                                end
+                                $fclose(record_file);
+                            end
                             $display("CRYPTO_SOC_PASS");
                             $finish;
                         end

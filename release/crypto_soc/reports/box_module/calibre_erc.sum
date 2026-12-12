@@ -1,0 +1,356 @@
+
+
+==================================================================================
+=== CALIBRE::ERC-H SUMMARY REPORT
+===
+Execution Date/Time:          Thu Dec 10 22:04:07 2026
+Calibre Version:              v2026.1_35.25    Mon Mar 2 15:41:59 PST 2026
+Rule File Pathname:           lvs_box.svrf
+Rule File Title:              
+Layout System:                GDSII
+Layout Path(s):               routed.gds
+Layout Primary Cell:          crypto_soc_top
+Current Directory:            /home/yj3494/soc/full_project/build/signoff_crypto_soc_refill/box_module
+User Name:                    yj3494
+Maximum Results/ERC Check:    1000
+Maximum ERC Result Vertices:  4096
+ERC Results Database:         calibre_erc.db (ASCII)
+Layout Depth:                 ALL
+Text Depth:                   PRIMARY
+Summary Report File:          calibre_erc.sum (REPLACE)
+Geometry Flagging:            ACUTE = NO  SKEW = YES  ANGLED = NO  OFFGRID = YES
+                              NONSIMPLE POLYGON = NO  NONSIMPLE PATH = NO
+Excluded Cells:              
+CheckText Mapping:            COMMENT TEXT + RULE FILE INFORMATION
+Layers:                       MEMORY-BASED
+Keep Empty Checks:            YES
+----------------------------------------------------------------------------------
+--- RUNTIME WARNINGS
+---
+TEXT PRINT MAXIMUM limit of 1000 exceeded. 1317 object(s) not printed.
+TEXT PRINT MAXIMUM limit of 1000 exceeded. 1317 object(s) not printed.
+There is no data for layout net name AHVDD.
+There is no data for layout net name AHVDDB.
+There is no data for layout net name AHVDDG.
+There is no data for layout net name AHVDDR.
+There is no data for layout net name AHVDDWELL.
+There is no data for layout net name AVDD.
+There is no data for layout net name AVDDB.
+There is no data for layout net name AVDDBG.
+There is no data for layout net name AVDDG.
+There is no data for layout net name AVDDR.
+There is no data for layout net name AVDWELL.
+There is no data for layout net name DHVDD.
+There is no data for layout net name DVDD.
+There is no data for layout net name HVDDWELL.
+There is no data for layout net name TACVDD.
+There is no data for layout net name TAVD33.
+There is no data for layout net name TAVD33PST.
+There is no data for layout net name TAVDD.
+There is no data for layout net name TAVDDPST.
+There is no data for layout net name TVDD.
+There is no data for layout net name VD33.
+There is no data for layout net name VDD5V.
+There is no data for layout net name VDDESD.
+There is no data for layout net name VDDG.
+There is no data for layout net name VDDPST.
+There is no data for layout net name VDDSA.
+There is no data for layout net name VDWELL.
+There is no data for layout net name AGND.
+There is no data for layout net name AHVSS.
+There is no data for layout net name AHVSSB.
+There is no data for layout net name AHVSSG.
+There is no data for layout net name AHVSSR.
+There is no data for layout net name AHVSSUB.
+There is no data for layout net name AVSS.
+There is no data for layout net name AVSSB.
+There is no data for layout net name AVSSBG.
+There is no data for layout net name AVSSG.
+There is no data for layout net name AVSSR.
+There is no data for layout net name AVSSUB.
+There is no data for layout net name DHVSS.
+There is no data for layout net name DVSS.
+There is no data for layout net name GND.
+There is no data for layout net name HVSSUB.
+There is no data for layout net name TACVSS.
+There is no data for layout net name TAVSS.
+There is no data for layout net name TAVSSPST.
+There is no data for layout net name TVSS.
+There is no data for layout net name VS33.
+There is no data for layout net name VSSESD.
+There is no data for layout net name VSSG.
+There is no data for layout net name VSSM.
+There is no data for layout net name VSSPST.
+There is no data for layout net name VSSUB.
+There is no data for layout net name AHVDD.
+There is no data for layout net name AHVDDB.
+There is no data for layout net name AHVDDG.
+There is no data for layout net name AHVDDR.
+There is no data for layout net name AHVDDWELL.
+There is no data for layout net name AVDD.
+There is no data for layout net name AVDDB.
+There is no data for layout net name AVDDBG.
+There is no data for layout net name AVDDG.
+There is no data for layout net name AVDDR.
+There is no data for layout net name AVDWELL.
+There is no data for layout net name DHVDD.
+There is no data for layout net name DVDD.
+There is no data for layout net name HVDDWELL.
+There is no data for layout net name TACVDD.
+There is no data for layout net name TAVD33.
+There is no data for layout net name TAVD33PST.
+There is no data for layout net name TAVDD.
+There is no data for layout net name TAVDDPST.
+There is no data for layout net name TVDD.
+There is no data for layout net name VD33.
+There is no data for layout net name VDD5V.
+There is no data for layout net name VDDESD.
+There is no data for layout net name VDDG.
+There is no data for layout net name VDDPST.
+There is no data for layout net name VDDSA.
+There is no data for layout net name VDWELL.
+There is no data for layout net name AGND.
+There is no data for layout net name AHVSS.
+There is no data for layout net name AHVSSB.
+There is no data for layout net name AHVSSG.
+There is no data for layout net name AHVSSR.
+There is no data for layout net name AHVSSUB.
+There is no data for layout net name AVSS.
+There is no data for layout net name AVSSB.
+There is no data for layout net name AVSSBG.
+There is no data for layout net name AVSSG.
+There is no data for layout net name AVSSR.
+There is no data for layout net name AVSSUB.
+There is no data for layout net name DHVSS.
+There is no data for layout net name DVSS.
+There is no data for layout net name GND.
+There is no data for layout net name HVSSUB.
+There is no data for layout net name TACVSS.
+There is no data for layout net name TAVSS.
+There is no data for layout net name TAVSSPST.
+There is no data for layout net name TVSS.
+There is no data for layout net name VS33.
+There is no data for layout net name VSSESD.
+There is no data for layout net name VSSG.
+There is no data for layout net name VSSM.
+There is no data for layout net name VSSPST.
+There is no data for layout net name VSSUB.
+There is no data for layout net name AGND.
+There is no data for layout net name AHVSS.
+There is no data for layout net name AHVSSB.
+There is no data for layout net name AHVSSG.
+There is no data for layout net name AHVSSR.
+There is no data for layout net name AHVSSUB.
+There is no data for layout net name AVSS.
+There is no data for layout net name AVSSB.
+There is no data for layout net name AVSSBG.
+There is no data for layout net name AVSSG.
+There is no data for layout net name AVSSR.
+There is no data for layout net name AVSSUB.
+There is no data for layout net name DHVSS.
+There is no data for layout net name DVSS.
+There is no data for layout net name GND.
+There is no data for layout net name HVSSUB.
+There is no data for layout net name TACVSS.
+There is no data for layout net name TAVSS.
+There is no data for layout net name TAVSSPST.
+There is no data for layout net name TVSS.
+There is no data for layout net name VS33.
+There is no data for layout net name VSSESD.
+There is no data for layout net name VSSG.
+There is no data for layout net name VSSM.
+There is no data for layout net name VSSPST.
+There is no data for layout net name VSSUB.
+There is no data for layout net name AHVDD.
+There is no data for layout net name AHVDDB.
+There is no data for layout net name AHVDDG.
+There is no data for layout net name AHVDDR.
+There is no data for layout net name AHVDDWELL.
+There is no data for layout net name AVDD.
+There is no data for layout net name AVDDB.
+There is no data for layout net name AVDDBG.
+There is no data for layout net name AVDDG.
+There is no data for layout net name AVDDR.
+There is no data for layout net name AVDWELL.
+There is no data for layout net name DHVDD.
+There is no data for layout net name DVDD.
+There is no data for layout net name HVDDWELL.
+There is no data for layout net name TACVDD.
+There is no data for layout net name TAVD33.
+There is no data for layout net name TAVD33PST.
+There is no data for layout net name TAVDD.
+There is no data for layout net name TAVDDPST.
+There is no data for layout net name TVDD.
+There is no data for layout net name VD33.
+There is no data for layout net name VDD5V.
+There is no data for layout net name VDDESD.
+There is no data for layout net name VDDG.
+There is no data for layout net name VDDPST.
+There is no data for layout net name VDDSA.
+There is no data for layout net name VDWELL.
+There is no data for layout net name AGND.
+There is no data for layout net name AHVSS.
+There is no data for layout net name AHVSSB.
+There is no data for layout net name AHVSSG.
+There is no data for layout net name AHVSSR.
+There is no data for layout net name AHVSSUB.
+There is no data for layout net name AVSS.
+There is no data for layout net name AVSSB.
+There is no data for layout net name AVSSBG.
+There is no data for layout net name AVSSG.
+There is no data for layout net name AVSSR.
+There is no data for layout net name AVSSUB.
+There is no data for layout net name DHVSS.
+There is no data for layout net name DVSS.
+There is no data for layout net name GND.
+There is no data for layout net name HVSSUB.
+There is no data for layout net name TACVSS.
+There is no data for layout net name TAVSS.
+There is no data for layout net name TAVSSPST.
+There is no data for layout net name TVSS.
+There is no data for layout net name VS33.
+There is no data for layout net name VSSESD.
+There is no data for layout net name VSSG.
+There is no data for layout net name VSSM.
+There is no data for layout net name VSSPST.
+There is no data for layout net name VSSUB.
+There is no data for layout net name AHVDD.
+There is no data for layout net name AHVDDB.
+There is no data for layout net name AHVDDG.
+There is no data for layout net name AHVDDR.
+There is no data for layout net name AHVDDWELL.
+There is no data for layout net name AVDD.
+There is no data for layout net name AVDDB.
+There is no data for layout net name AVDDBG.
+There is no data for layout net name AVDDG.
+There is no data for layout net name AVDDR.
+There is no data for layout net name AVDWELL.
+There is no data for layout net name DHVDD.
+There is no data for layout net name DVDD.
+There is no data for layout net name HVDDWELL.
+There is no data for layout net name TACVDD.
+There is no data for layout net name TAVD33.
+There is no data for layout net name TAVD33PST.
+There is no data for layout net name TAVDD.
+There is no data for layout net name TAVDDPST.
+There is no data for layout net name TVDD.
+There is no data for layout net name VD33.
+There is no data for layout net name VDD5V.
+There is no data for layout net name VDDESD.
+There is no data for layout net name VDDG.
+There is no data for layout net name VDDPST.
+There is no data for layout net name VDDSA.
+There is no data for layout net name VDWELL.
+----------------------------------------------------------------------------------
+--- ORIGINAL LAYER STATISTICS
+---
+LAYER DPO ............... TOTAL Original Geometry Count = 7720   (7720)
+LAYER POI ............... TOTAL Original Geometry Count = 2561   (535864)
+LAYER SR_DPO ............ TOTAL Original Geometry Count = 246393 (246393)
+LAYER DCPO .............. TOTAL Original Geometry Count = 1544   (1544)
+LAYER CPO ............... TOTAL Original Geometry Count = 34581  (161715)
+LAYER M0_ODii ........... TOTAL Original Geometry Count = 3728   (797466)
+LAYER DM0D .............. TOTAL Original Geometry Count = 6176   (6176)
+LAYER SR_DMD ............ TOTAL Original Geometry Count = 271206 (271206)
+LAYER DCM0_OD ........... TOTAL Original Geometry Count = 1544   (1544)
+LAYER CM0_OD ............ TOTAL Original Geometry Count = 983    (218793)
+LAYER SR_DCM0_OD ........ TOTAL Original Geometry Count = 68174  (68174)
+LAYER RH_TNi ............ TOTAL Original Geometry Count = 0      (0)
+LAYER SR_DOD ............ TOTAL Original Geometry Count = 122290 (122290)
+LAYER RPDMYai ........... TOTAL Original Geometry Count = 0      (0)
+LAYER RPDMYa1 ........... TOTAL Original Geometry Count = 0      (0)
+LAYER DOD ............... TOTAL Original Geometry Count = 3088   (3088)
+LAYER ODI ............... TOTAL Original Geometry Count = 888    (147648)
+LAYER DM0P .............. TOTAL Original Geometry Count = 3088   (3088)
+LAYER M0_POi ............ TOTAL Original Geometry Count = 620    (126376)
+LAYER SR_DMP ............ TOTAL Original Geometry Count = 48568  (48568)
+LAYER SR_DTN ............ TOTAL Original Geometry Count = 0      (0)
+LAYER OD18 .............. TOTAL Original Geometry Count = 0      (0)
+LAYER DIODMYi ........... TOTAL Original Geometry Count = 0      (0)
+LAYER BJTDMYi ........... TOTAL Original Geometry Count = 0      (0)
+LAYER VARi .............. TOTAL Original Geometry Count = 0      (0)
+LAYER NP ................ TOTAL Original Geometry Count = 1788   (64245)
+LAYER VTS_P ............. TOTAL Original Geometry Count = 159    (44138)
+LAYER VTS_N ............. TOTAL Original Geometry Count = 159    (44138)
+LAYER VTL_P ............. TOTAL Original Geometry Count = 85     (18563)
+LAYER VTL_N ............. TOTAL Original Geometry Count = 85     (18563)
+LAYER LVSDMY4 ........... TOTAL Original Geometry Count = 0      (0)
+LAYER DNW ............... TOTAL Original Geometry Count = 0      (0)
+LAYER PODE_GATE ......... TOTAL Original Geometry Count = 1782   (297522)
+LAYER NW ................ TOTAL Original Geometry Count = 244    (62701)
+LAYER FINMOS ............ TOTAL Original Geometry Count = 244    (62701)
+LAYER VIA0 .............. TOTAL Original Geometry Count = 12     (4452)
+LAYER PP ................ TOTAL Original Geometry Count = 1788   (64245)
+LAYER BJTEDMY ........... TOTAL Original Geometry Count = 0      (0)
+LAYER DUM1 .............. TOTAL Original Geometry Count = 162719 (162719)
+LAYER M1i ............... TOTAL Original Geometry Count = 95205  (476858)
+LAYER RMDMY1 ............ TOTAL Original Geometry Count = 0      (0)
+LAYER VIA1i ............. TOTAL Original Geometry Count = 105483 (208296)
+LAYER DUM2 .............. TOTAL Original Geometry Count = 187674 (187674)
+LAYER M2i ............... TOTAL Original Geometry Count = 449146 (502257)
+LAYER RMDMY2 ............ TOTAL Original Geometry Count = 0      (0)
+LAYER VIA2i ............. TOTAL Original Geometry Count = 157434 (157434)
+LAYER DUM3 .............. TOTAL Original Geometry Count = 166974 (166974)
+LAYER M3i ............... TOTAL Original Geometry Count = 331369 (331369)
+LAYER RMDMY3 ............ TOTAL Original Geometry Count = 0      (0)
+LAYER VIA3i ............. TOTAL Original Geometry Count = 63378  (63378)
+LAYER DUM4 .............. TOTAL Original Geometry Count = 162466 (162466)
+LAYER M4i ............... TOTAL Original Geometry Count = 118820 (118820)
+LAYER RMDMY4 ............ TOTAL Original Geometry Count = 0      (0)
+LAYER VIA4i ............. TOTAL Original Geometry Count = 24155  (24155)
+LAYER DUM5 .............. TOTAL Original Geometry Count = 231291 (231291)
+LAYER M5i ............... TOTAL Original Geometry Count = 43741  (43741)
+LAYER RMDMY5 ............ TOTAL Original Geometry Count = 0      (0)
+LAYER VIA5i ............. TOTAL Original Geometry Count = 7127   (7127)
+LAYER DUM6 .............. TOTAL Original Geometry Count = 237247 (237247)
+LAYER M6i ............... TOTAL Original Geometry Count = 13187  (13187)
+LAYER RMDMY6 ............ TOTAL Original Geometry Count = 0      (0)
+LAYER VIA6i ............. TOTAL Original Geometry Count = 500    (500)
+LAYER DUM7 .............. TOTAL Original Geometry Count = 172707 (172707)
+LAYER M7i ............... TOTAL Original Geometry Count = 395    (395)
+LAYER RMDMY7 ............ TOTAL Original Geometry Count = 0      (0)
+LAYER VIA7i ............. TOTAL Original Geometry Count = 192    (192)
+LAYER DUM8 .............. TOTAL Original Geometry Count = 36904  (36904)
+LAYER M8i ............... TOTAL Original Geometry Count = 32     (32)
+LAYER RMDMY8 ............ TOTAL Original Geometry Count = 0      (0)
+LAYER VIA8i ............. TOTAL Original Geometry Count = 224    (224)
+LAYER DUM9 .............. TOTAL Original Geometry Count = 37037  (37037)
+LAYER M9i ............... TOTAL Original Geometry Count = 32     (32)
+LAYER RMDMY9 ............ TOTAL Original Geometry Count = 0      (0)
+LAYER VIA9i ............. TOTAL Original Geometry Count = 16     (16)
+LAYER DUM10 ............. TOTAL Original Geometry Count = 5470   (5470)
+LAYER M10i .............. TOTAL Original Geometry Count = 36     (36)
+LAYER RMDMY10 ........... TOTAL Original Geometry Count = 0      (0)
+LAYER VIA10i ............ TOTAL Original Geometry Count = 16     (16)
+LAYER DUM11 ............. TOTAL Original Geometry Count = 5482   (5482)
+LAYER M11i .............. TOTAL Original Geometry Count = 40     (40)
+LAYER RMDMY11 ........... TOTAL Original Geometry Count = 0      (0)
+LAYER RVi ............... TOTAL Original Geometry Count = 16     (16)
+LAYER APi ............... TOTAL Original Geometry Count = 24     (24)
+LAYER RMDMYAP ........... TOTAL Original Geometry Count = 0      (0)
+LAYER WD2_IO_WO_IMP ..... TOTAL Original Geometry Count = 0      (0)
+LAYER WD2_CORE_WO_IMP ... TOTAL Original Geometry Count = 294750 (294750)
+LAYER WD4_CORE_WO_IMP ... TOTAL Original Geometry Count = 36     (36)
+LAYER WD4_IO_WO_IMP ..... TOTAL Original Geometry Count = 0      (0)
+LAYER SRAMDMY ........... TOTAL Original Geometry Count = 0      (0)
+----------------------------------------------------------------------------------
+--- RULECHECK RESULTS STATISTICS
+---
+RULECHECK pickup.n_to_p ........... TOTAL Result Count = 0 (0)
+RULECHECK pickup.n_to_n ........... TOTAL Result Count = 0 (0)
+RULECHECK pickup.p_to_p ........... TOTAL Result Count = 0 (0)
+RULECHECK mnpg .................... TOTAL Result Count = 0 (0)
+RULECHECK mppg .................... TOTAL Result Count = 0 (0)
+RULECHECK floating.nxwell_float ... TOTAL Result Count = 0 (0)
+RULECHECK floating.psub ........... TOTAL Result Count = 0 (0)
+RULECHECK npvss49 ................. TOTAL Result Count = 0 (0)
+RULECHECK ppvdd49 ................. TOTAL Result Count = 0 (0)
+RULECHECK LVSDMY4_DNW_CHECK ....... TOTAL Result Count = 0 (0)
+----------------------------------------------------------------------------------
+--- SUMMARY
+---
+TOTAL CPU Time:                              30
+TOTAL REAL Time:                             35
+TOTAL Original Layer Geometries:             3940823 (7097823)
+TOTAL ERC RuleChecks Executed:               10
+TOTAL ERC RuleCheck Results Generated:       0 (0)
